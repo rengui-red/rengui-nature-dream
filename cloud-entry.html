@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仁归 · 开启云端深度 AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <style>
+        :root {
+            --rg-primary: #5BAA8E;
+            --rg-primary-light: #7BC8A4;
+            --rg-primary-dark: #3D7A64;
+            --rg-bg: #F5FBF7;
+            --rg-text: #2D3E35;
+            --rg-text-soft: #6B7F73;
+            --rg-border: #D4E8DD;
+            --rg-card-bg: #FFFFFF;
+            --rg-shadow: 0 6px 24px rgba(91, 170, 142, 0.12);
+            --rg-radius: 20px;
+            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            --rg-transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--rg-font);
+            background: var(--rg-bg);
+            color: var(--rg-text);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(91, 170, 142, 0.06) 0%, transparent 60%);
+        }
+        .container {
+            background: var(--rg-card-bg);
+            border-radius: var(--rg-radius);
+            box-shadow: var(--rg-shadow);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 30px;
+            border: 1px solid var(--rg-border);
+            animation: fadeIn 0.6s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 1.8rem; color: var(--rg-primary-dark); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .header p { color: var(--rg-text-soft); font-size: 0.95rem; }
+        .compare-box { display: flex; gap: 15px; margin-bottom: 25px; }
+        .compare-card { flex: 1; background: var(--rg-bg); border: 1px solid var(--rg-border); border-radius: 12px; padding: 15px; font-size: 0.85rem; }
+        .compare-card h3 { color: var(--rg-primary-dark); font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+        .compare-card.active { border-color: var(--rg-primary); background: rgba(91, 170, 142, 0.05); }
+        .compare-card ul { list-style: none; color: var(--rg-text-soft); }
+        .compare-card li { margin-bottom: 5px; }
+        .quota-box { background: linear-gradient(135deg, #FFF9E6, #FFF4D2); border: 1px solid #FFE4A0; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 25px; color: #B8860B; font-weight: 600; font-size: 0.95rem; }
+        .quota-box span { font-size: 1.3rem; color: #D2691E; margin: 0 4px; }
+        .agreement-box { margin-bottom: 30px; }
+        .checkbox-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 15px; cursor: pointer; font-size: 0.85rem; color: var(--rg-text-soft); line-height: 1.5; }
+        .checkbox-item input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--rg-primary); cursor: pointer; flex-shrink: 0; }
+        .checkbox-item strong { color: var(--rg-text); }
+        .actions { display: flex; flex-direction: column; gap: 12px; }
+        .btn { width: 100%; padding: 14px; border-radius: 50px; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; border: none; transition: var(--rg-transition); font-family: var(--rg-font); }
+        .btn-primary { background: var(--rg-primary); color: #fff; box-shadow: 0 4px 14px rgba(91, 170, 142, 0.3); }
+        .btn-primary:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+        .btn-primary:not(:disabled):hover { background: var(--rg-primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--rg-text-soft); border: 2px solid var(--rg-border); }
+        .btn-secondary:hover { background: #f0f0f0; color: var(--rg-text); }
+        .back-link { display: block; text-align: center; margin-top: 25px; font-size: 0.85rem; color: var(--rg-text-soft); text-decoration: none; }
+        .back-link:hover { color: var(--rg-primary); }
+        @media (max-width: 480px) { .compare-box { flex-direction: column; } .container { padding: 30px 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>✨ 开启云端深度 AI</h1>
+        <p>为您接入千亿参数大模型，提供更专业的心理共情与疏导</p>
+    </div>
+
+    <div class="compare-box">
+        <div class="compare-card">
+            <h3>🌿 本地陪伴</h3>
+            <ul>
+                <li>· 永久免费，无需联网</li>
+                <li>· 数据 100% 离线存储</li>
+                <li>· 基础情绪倾听</li>
+            </ul>
+        </div>
+        <div class="compare-card active">
+            <h3>✨ 云端深度 AI</h3>
+            <ul>
+                <li>· 免费体验 3 次对话</li>
+                <li>· 极强共情与多轮记忆</li>
+                <li>· 数据需传给 AI 厂商</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="quota-box">
+        您当前剩余免费体验次数：<span id="quotaCount">3</span> 次
+    </div>
+
+    <div class="agreement-box">
+        <label class="checkbox-item">
+            <input type="checkbox" id="chk1">
+            <span><strong>医疗边界：</strong>我已知晓云端 AI 的回复仅供参考，不构成专业医疗或心理诊断。如遇严重危机，我将拨打热线 (400-161-9995) 或前往医院。</span>
+        </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="chk2">
+            <span><strong>隐私授权：</strong>我同意将对话内容通过加密传输至第三方大模型服务商进行推理。我承诺<strong>不输入</strong>真实姓名、身份证号等敏感信息。</span>
+        </label>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-primary" id="enterBtn" disabled onclick="enterCloud()">同意并进入云端体验</button>
+        <a href="sas-test.html" class="btn btn-secondary">返回本地离线陪伴</a>
+    </div>
+
+    <a href="index.html" class="back-link">← 返回仁归首页</a>
+</div>
+
+<script>
+    const chk1 = document.getElementById('chk1');
+    const chk2 = document.getElementById('chk2');
+    const enterBtn = document.getElementById('enterBtn');
+    const quotaCountEl = document.getElementById('quotaCount');
+
+    // 1. 获取剩余额度
+    let currentQuota = parseInt(localStorage.getItem('cloudQuota'));
+    if (isNaN(currentQuota)) {
+        currentQuota = 3; // 默认送 3 次
+        localStorage.setItem('cloudQuota', currentQuota);
+    }
+    quotaCountEl.textContent = currentQuota;
+
+    // 2. 处理按钮的初始状态
+    function checkAgreements() {
+        if (chk1.checked && chk2.checked) {
+            enterBtn.disabled = false; 
+            // 如果额度为 0，保持绿色，但改变文案
+            if (currentQuota <= 0) {
+                enterBtn.textContent = "✨ 获取云端深度体验次数";
+            } else {
+                enterBtn.textContent = "同意并进入云端体验";
+            }
+        } else {
+            enterBtn.disabled = true;
+        }
+    }
+    chk1.addEventListener('change', checkAgreements);
+    chk2.addEventListener('change', checkAgreements);
+
+    // 3. 点击主按钮
+    function enterCloud() {
+        if (currentQuota <= 0) {
+            // 额度为0时，弹出绿色的“会员选择”面板，而不是直接阻止
+            document.getElementById('vipModal').style.display = 'flex';
+            return;
+        }
+
+        // 正常有额度，扣减并跳转
+        currentQuota--;
+        localStorage.setItem('cloudQuota', currentQuota);
+        quotaCountEl.textContent = currentQuota;
+        window.location.href = "cloud-chat.html"; 
+    }
+
+    // 4. 处理付费/充值逻辑（目前为测试模拟）
+    function selectPlan(planName, addAmount) {
+        // 在这里，以后可以接微信/支付宝的支付接口
+        alert(`【模拟支付成功】\n您已选择：${planName}\n获得体验次数：${addAmount} 次\n\n*(注：当前为开发测试阶段，未产生真实扣费)*`);
+        
+        // 充值并刷新
+        currentQuota += addAmount;
+        localStorage.setItem('cloudQuota', currentQuota);
+        document.getElementById('vipModal').style.display = 'none';
+        window.location.reload(); // 刷新后满血复活
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+        document.getElementById('vipModal').style.display = 'none';
+    }
+</script>
+
+
+    <!-- 会员选择弹窗 -->
+    <div id="vipModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 62, 53, 0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: var(--rg-card-bg); width: 90%; max-width: 400px; border-radius: var(--rg-radius); padding: 30px 20px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: 1px solid var(--rg-primary);">
+            <h3 style="color: var(--rg-primary-dark); font-size: 1.3rem; margin-bottom: 10px;">🌿 获取更多陪伴</h3>
+            <p style="font-size: 0.85rem; color: var(--rg-text-soft); margin-bottom: 20px;">云端大模型需要算力成本。<br>您的每一次支持，都能让仁归走得更远。</p>
+            
+            <!-- 单次体验 -->
+            <div onclick="selectPlan('单次体验卡', 1)" style="background: rgba(91,170,142,0.05); border: 1px solid var(--rg-border); padding: 15px; border-radius: 12px; margin-bottom: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--rg-primary)'" onmouseout="this.style.borderColor='var(--rg-border)'">
+                <span style="font-weight: 600; color: var(--rg-text);">单次体验卡</span>
+                <span style="color: var(--rg-primary); font-weight: 700;">+1 次</span>
+            </div>
+
+            <!-- 月度会员 -->
+            <div onclick="selectPlan('月度陪伴卡', 30)" style="background: rgba(91,170,142,0.05); border: 2px solid var(--rg-primary); padding: 15px; border-radius: 12px; margin-bottom: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; position: relative;" onmouseover="this.style.background='rgba(91,170,142,0.1)'" onmouseout="this.style.background='rgba(91,170,142,0.05)'">
+                <div style="position: absolute; top: -10px; right: 10px; background: var(--rg-primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;">推荐</div>
+                <span style="font-weight: 600; color: var(--rg-text);">月度陪伴卡</span>
+                <span style="color: var(--rg-primary); font-weight: 700;">+30 次</span>
+            </div>
+
+            <!-- 年度 VIP -->
+            <div onclick="selectPlan('年度守护VIP', 365)" style="background: rgba(91,170,142,0.05); border: 1px solid var(--rg-border); padding: 15px; border-radius: 12px; margin-bottom: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--rg-primary)'" onmouseout="this.style.borderColor='var(--rg-border)'">
+                <span style="font-weight: 600; color: var(--rg-text);">年度守护 VIP</span>
+                <span style="color: var(--rg-primary); font-weight: 700;">+365 次</span>
+            </div>
+
+            <button onclick="closeModal()" style="background: transparent; border: none; color: #999; font-size: 0.9rem; cursor: pointer; text-decoration: underline;">暂不需要，返回</button>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

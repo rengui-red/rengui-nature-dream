@@ -90,8 +90,17 @@
         .rg-diary-entry .rg-entry-delete:hover { color: #FF6B6B; transform: scale(1.2); }
         .rg-empty-state { text-align: center; padding: 40px 20px; color: var(--rg-text-soft); }
         .rg-empty-state span { font-size: 3rem; display: block; margin-bottom: 12px; }
-        .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 24px 32px; color: var(--rg-text-soft); font-size: 0.8rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
+
+        /* ============ 修复底脚居中 ============ */
+        .rg-footer { 
+            width: 100%; max-width: 1200px; text-align: center; 
+            padding: 24px 32px; color: var(--rg-text-soft); 
+            font-size: 0.8rem; border-top: 1px solid var(--rg-border); 
+            margin-top: auto; 
+        }
         .rg-footer a { color: var(--rg-primary); text-decoration: none; }
+        .footer-text { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
         @media (max-width: 768px) {
             .rg-nav { padding: 14px 16px; flex-direction: column; gap: 10px; }
             .rg-main { padding: 14px 16px 28px; gap: 24px; }
@@ -105,7 +114,7 @@
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归
+            仁归 · 自然之梦
         </a>
         <div class="rg-nav-links">
             <a href="index.html">首页</a>
@@ -163,28 +172,35 @@
         </div>
     </main>
 
+    <!-- ============ 修复后的标准页脚 ============ -->
     <footer class="rg-footer">
-        <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
+        <div class="footer-text">
+            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
+            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
+                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
+                <p>
+                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a>
+                    <a href="privacy.html" style="color: #888;">隐私政策</a> | 
+                    <a href="terms.html" style="color: #888;">用户协议</a>
+                </p>
+                <p>统一社会信用代码：91310114MAKMUW813C</p>
+                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
+                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
+                
+                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
+                </p>
+                
+                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
+                </p>
 
-    <div class="footer" style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8;">
-        <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-        <p>
-            <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号</a> | 
-            <!-- 如果后续有了公安备案，加在这里 -->
-            <!-- <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=xxxx" target="_blank">沪公网安备 xxxx号</a> | -->
-            <a href="privacy.html" style="color: #888;">隐私政策</a> | 
-            <a href="terms.html" style="color: #888;">用户协议</a>
-        </p>
-        <p>统一社会信用代码：91310114MAKMUW813C</p>
-        <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-        <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-        <p style="margin-top: 10px; font-weight: bold; color: #2E7D5B;">免责声明：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。</p>
-        <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ  |  DPJSZ  </p>
-    </div>
-</footer>
-
+                <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- 脚本保留原样 -->
     <script src="../js/core/global-config.js"></script>
     <script src="../js/core/utils.js"></script>
     <script src="../js/core/storage.js"></script>
@@ -201,12 +217,8 @@
             let currentFilter = 'all';
             const DIARY_KEY = RenguiConfig.getKey(RenguiConfig.STORAGE_KEYS.DIARY);
 
-            function getDiaries() {
-                return RenguiStorage.get(DIARY_KEY) || [];
-            }
-            function saveDiaries(diaries) {
-                RenguiStorage.set(DIARY_KEY, diaries);
-            }
+            function getDiaries() { return RenguiStorage.get(DIARY_KEY) || []; }
+            function saveDiaries(diaries) { RenguiStorage.set(DIARY_KEY, diaries); }
 
             function renderDiaries() {
                 const diaries = getDiaries();
@@ -266,7 +278,6 @@
                 RenguiUtils.showToast('日记已保存 🌿');
             }
 
-            // 心情选择
             moodBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     moodBtns.forEach(b => b.classList.remove('rg-selected'));
@@ -274,13 +285,11 @@
                     selectedMood = btn.getAttribute('data-mood');
                 });
             });
-            // 默认选中第一个
             if (moodBtns.length > 0) {
                 moodBtns[0].classList.add('rg-selected');
                 selectedMood = moodBtns[0].getAttribute('data-mood');
             }
 
-            // 筛选
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     filterBtns.forEach(b => b.classList.remove('rg-active'));

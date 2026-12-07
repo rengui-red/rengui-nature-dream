@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="仁归 · 爱心共建者招募 — 招募心理医生、技术人员、爱心机构，共建线上线下心理辅导与医疗救助网络。">
+    <title>仁归 · 爱心共建者招募</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+    <style>
+        :root {
+            --rg-primary: #5BAA8E;
+            --rg-primary-light: #7BC8A4;
+            --rg-primary-dark: #3D7A64;
+            --rg-bg: #F5FBF7;
+            --rg-text: #2D3E35;
+            --rg-text-soft: #6B7F73;
+            --rg-border: #D4E8DD;
+            --rg-card-bg: #FFFFFF;
+            --rg-shadow: 0 8px 32px rgba(91, 170, 142, 0.12);
+            --rg-radius: 24px;
+            --rg-radius-sm: 16px;
+            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            --rg-transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--rg-font); background: var(--rg-bg); color: var(--rg-text);
+            line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            background-image: radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.08) 0%, transparent 60%),
+                              radial-gradient(ellipse at 80% 80%, rgba(91, 170, 142, 0.06) 0%, transparent 60%);
+        }
+
+        /* 顶部导航 */
+        .rg-nav {
+            width: 100%; max-width: 1200px; display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 28px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--rg-border); position: sticky; top: 0; z-index: 100;
+        }
+        .rg-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--rg-text); font-weight: 700; font-size: 1.2rem; }
+        .rg-nav-logo svg { width: 32px; height: 32px; }
+        .rg-nav-links { display: flex; gap: 20px; }
+        .rg-nav-links a { text-decoration: none; color: var(--rg-text-soft); font-size: 0.9rem; font-weight: 500; transition: var(--rg-transition); }
+        .rg-nav-links a:hover { color: var(--rg-primary); }
+        .rg-nav-links a.active { color: var(--rg-primary); font-weight: 700; }
+
+        /* 主容器 */
+        .rg-main { width: 100%; max-width: 1000px; padding: 40px 24px; display: flex; flex-direction: column; gap: 50px; }
+
+        /* 头部 Hero */
+        .rg-hero { text-align: center; padding: 20px 0; }
+        .rg-hero h1 { font-size: 2.5rem; font-weight: 800; color: var(--rg-primary-dark); margin-bottom: 16px; letter-spacing: 0.05em; }
+        .rg-hero p { font-size: 1.1rem; color: var(--rg-text-soft); max-width: 700px; margin: 0 auto; line-height: 1.8; }
+        .rg-hero .highlight { color: var(--rg-primary); font-weight: bold; }
+
+        /* 招募区块 */
+        .rg-section-title { font-size: 1.6rem; font-weight: 700; color: var(--rg-primary-dark); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; border-bottom: 2px dashed var(--rg-border); padding-bottom: 10px; }
+        
+        /* 卡片网格 */
+        .rg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .rg-card { background: var(--rg-card-bg); border-radius: var(--rg-radius); padding: 30px; box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border); transition: var(--rg-transition); position: relative; overflow: hidden; }
+        .rg-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(91, 170, 142, 0.2); border-color: var(--rg-primary-light); }
+        .rg-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--rg-primary); opacity: 0; transition: var(--rg-transition); }
+        .rg-card:hover::before { opacity: 1; }
+        
+        .rg-card-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .rg-card h3 { font-size: 1.2rem; color: var(--rg-primary-dark); margin-bottom: 12px; }
+        .rg-card p { font-size: 0.95rem; color: var(--rg-text-soft); margin-bottom: 16px; }
+        .rg-card ul { list-style: none; font-size: 0.9rem; color: var(--rg-text-soft); }
+        .rg-card ul li { margin-bottom: 8px; display: flex; align-items: flex-start; gap: 6px; }
+        .rg-card ul li::before { content: '✓'; color: var(--rg-primary); font-weight: bold; }
+
+        /* 招募要求列表 (针对个人) */
+        .req-list { background: rgba(123, 200, 164, 0.08); border-radius: var(--rg-radius-sm); padding: 24px; margin-top: 16px; }
+        .req-list h4 { color: var(--rg-primary-dark); margin-bottom: 12px; font-size: 1rem; }
+        .req-list p { font-size: 0.9rem; color: var(--rg-text-soft); margin-bottom: 8px; }
+
+        /* 联合行动流程 */
+        .rg-flow { display: flex; flex-direction: column; gap: 16px; background: #fff; padding: 30px; border-radius: var(--rg-radius); box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border); }
+        .flow-step { display: flex; align-items: flex-start; gap: 16px; }
+        .flow-num { width: 32px; height: 32px; background: var(--rg-primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        .flow-text h4 { color: var(--rg-text); font-size: 1rem; margin-bottom: 4px; }
+        .flow-text p { color: var(--rg-text-soft); font-size: 0.9rem; }
+
+        /* CTA 行动号召 */
+        .rg-cta { background: linear-gradient(135deg, var(--rg-primary-dark), var(--rg-primary)); border-radius: var(--rg-radius); padding: 40px; text-align: center; color: #fff; box-shadow: 0 12px 40px rgba(91, 170, 142, 0.3); }
+        .rg-cta h2 { font-size: 1.8rem; margin-bottom: 16px; }
+        .rg-cta p { font-size: 1rem; margin-bottom: 24px; opacity: 0.9; }
+        .rg-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: 50px; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: var(--rg-transition); }
+        .rg-btn-light { background: #fff; color: var(--rg-primary-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+        .rg-btn-light:hover { background: #F5FBF7; transform: translateY(-2px); }
+
+        /* 页脚 */
+        .rg-footer { width: 100%; text-align: center; padding: 30px 20px; font-size: 0.8rem; color: var(--rg-text-soft); border-top: 1px solid var(--rg-border); margin-top: auto; }
+        .rg-footer a { color: var(--rg-primary); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .rg-hero h1 { font-size: 1.8rem; }
+            .rg-section-title { font-size: 1.3rem; }
+            .rg-cta { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航 -->
+    <nav class="rg-nav">
+        <a href="index.html" class="rg-nav-logo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
+            仁归 · 自然之梦
+        </a>
+        <div class="rg-nav-links">
+            <a href="index.html">首页</a>
+            <a href="partner.html" class="active">共建者招募</a>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="rg-main">
+        
+        <!-- 头部 Hero -->
+        <section class="rg-hero">
+            <h1>🌿 寻找散落人间的温情，爱心之光</h1>
+            <p>仁归是一个完全开源、纯粹的公益心理互助平台。<br>我们用科技提供陪伴，但人类的伤痛，终究需要人类的温度来治愈。<br>我们正在寻找 <span class="highlight">心理医生、软件开发者、爱心机构与医院</span>，与我们共同搭建一张覆盖线上线下的安全网。</p>
+        </section>
+
+        <!-- 招募个人板块 -->
+        <section>
+            <h2 class="rg-section-title">🌟 我们需要这样的你</h2>
+            <div class="rg-grid">
+                <!-- 心理医生 -->
+                <div class="rg-card">
+                    <div class="rg-card-icon">🩺</div>
+                    <h3>专业心理工作者</h3>
+                    <p>为在黑暗中摸索的灵魂，点亮一盏名为“专业”的灯。</p>
+                    <ul>
+                        <li>持有国家认证的心理咨询师/治疗师资质</li>
+                        <li>具备一定的危机干预经验</li>
+                        <li>愿意提供一定时长的公益低价/免费咨询</li>
+                        <li>参与社区心理科普与督导指导</li>
+                    </ul>
+                </div>
+                
+                <!-- 软件技术人员 -->
+                <div class="rg-card">
+                    <div class="rg-card-icon">💻</div>
+                    <h3>技术共建者</h3>
+                    <p>用代码和逻辑，为脆弱的心灵构建坚固的数字堡垒。</p>
+                    <ul>
+                        <li>前端/后端开发工程师</li>
+                        <li>擅长数据安全、隐私计算或AI大模型对接</li>
+                        <li>UI/UX设计师，让平台更有温度</li>
+                        <li>认可开源精神，愿意参与Code Review与维护</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 招募机构板块 -->
+        <section>
+            <h2 class="rg-section-title">🏢 机构与医疗合作</h2>
+            <div class="rg-grid">
+                <!-- 医院与组织 -->
+                <div class="rg-card">
+                    <div class="rg-card-icon">🏥</div>
+                    <h3>医疗机构与公益组织</h3>
+                    <p>当线上陪伴无法满足需求时，我们需要真实的线下医疗资源。</p>
+                    <ul>
+                        <li>建立“危机绿色通道”，接收紧急转介</li>
+                        <li>联合开展社区心理援助公益活动</li>
+                        <li>提供专业的内容审核与医疗指导</li>
+                        <li>共同举办心理健康学术/科普讲座</li>
+                    </ul>
+                </div>
+                
+                <!-- 爱心企业 -->
+                <div class="rg-card">
+                    <div class="rg-card-icon">🤝</div>
+                    <h3>爱心企业与赞助方</h3>
+                    <p>仁归承诺永久免费无广告，但服务器运行需要成本。</p>
+                    <ul>
+                        <li>提供服务器资源、API算力赞助</li>
+                        <li>支持公益项目的运营资金（专款专用）</li>
+                        <li>提供线下活动场地支持</li>
+                        <li>我们将公示每一笔赞助去向，接受社会监督</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联合行动流程 -->
+        <section>
+            <h2 class="rg-section-title">📍 我们如何协作</h2>
+            <div class="rg-flow">
+                <div class="flow-step">
+                    <div class="flow-num">1</div>
+                    <div class="flow-text">
+                        <h4>建联与沟通</h4>
+                        <p>通过下方联系方式与我们取得联系，初步了解您的意向与专长。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">2</div>
+                    <div class="flow-text">
+                        <h4>资质审核与认证</h4>
+                        <p>针对医疗/心理专业人士及机构，我们将进行资质核验，确保平台的安全性。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">3</div>
+                    <div class="flow-text">
+                        <h4>入驻与排期</h4>
+                        <p>为您在平台上设立专属展示页面或技术贡献者徽章，明确服务边界与时间。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">4</div>
+                    <div class="flow-text">
+                        <h4>携手同行</h4>
+                        <p>开展线上线下服务，共同处理危机干预事件，定期复盘总结。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA 行动号召 -->
+        <section class="rg-cta">
+            <h2>如果你也相信，温暖可以传递</h2>
+            <p>请发送您的简介、资质证明或合作意向至官方邮箱：<br><strong>contact@yitonghewei.com</strong></p>
+            <a href="mailto:contact@yitonghewei.com?subject=仁归共建者申请" class="rg-btn rg-btn-light">
+                ✉️ 立即发送共建申请
+            </a>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 0;">
+                点击申请，即代表您阅读并同意
+                <!-- 这里暂时指向一个锚点，或者你后续建好的协议页面 -->
+                <a href="docs/cooperation/cooperation-intent.html" style="color: #fff; text-decoration: underline;" target="_blank">《仁归公益共建者合作意向书》</a>。
+            </p>
+
+
+
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+        <div class="rg-footer">
+            <footer class="rg-footer">
+        <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="docs/manifest.html">开源誓约</a> · MIT License</p>
+        <p style="margin-top:4px;">数据仅存本地 · 绝不收集隐私 · 拒绝商业化滥用</p>
+        <p style="margin-top:8px;font-size:0.7rem;color:#aaa;">
+            © 2025 仁归社区 · 
+            <a href="docs/privacy.html">隐私政策</a> · 
+            <a href="docs/legal-boundaries.html">法律边界</a> · 
+            <a href="docs/community-governance.html">社区治理</a>
+        </p>
+        <p style="margin-top:10px;font-size:0.7rem;color:#aaa;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+

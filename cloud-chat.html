@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仁归 · 云端深度 AI</title>
+    <style>
+        body { font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; background: #F5FBF7; color: #2D3E35; display: flex; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { background: #fff; width: 100%; max-width: 600px; border-radius: 20px; box-shadow: 0 6px 24px rgba(91,170,142,0.12); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #D4E8DD; }
+        .header { padding: 20px; background: rgba(91,170,142,0.05); border-bottom: 1px solid #D4E8DD; text-align: center; }
+        .header h1 { color: #3D7A64; font-size: 1.2rem; margin: 0 0 5px 0; }
+        .header p { color: #6B7F73; font-size: 0.8rem; margin: 0; }
+        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .msg-ai { align-self: flex-start; background: #F0F7F3; padding: 12px 18px; border-radius: 16px; border-bottom-left-radius: 4px; max-width: 80%; line-height: 1.6; font-size: 0.9rem; }
+        .msg-user { align-self: flex-end; background: #5BAA8E; color: #fff; padding: 12px 18px; border-radius: 16px; border-bottom-right-radius: 4px; max-width: 80%; line-height: 1.6; font-size: 0.9rem; }
+        .input-area { padding: 15px; border-top: 1px solid #D4E8DD; display: flex; gap: 10px; background: #fff; }
+        .input-area input { flex: 1; padding: 12px 18px; border: 1px solid #D4E8DD; border-radius: 50px; outline: none; font-size: 0.9rem; background: #F5FBF7; }
+        .input-area button { background: #5BAA8E; color: #fff; border: none; padding: 0 20px; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .input-area button:hover { background: #3D7A64; }
+        .input-area button:disabled { background: #ccc; cursor: not-allowed; }
+        .back-btn { display: block; text-align: center; padding: 12px; font-size: 0.8rem; color: #6B7F73; text-decoration: none; background: #fff; border-top: 1px dashed #D4E8DD; }
+        .copyright { text-align: center; font-size: 0.65rem; color: #aaa; padding: 10px; background: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>✨ 云端深度 AI 陪伴</h1>
+        <p>由千亿参数大模型驱动 · 当前剩余免费次数：<span id="quota" style="color:#D2691E;font-weight:bold;">3</span></p>
+    </div>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="msg-ai">你好，我是接入了大模型的仁归。在这里，你可以深入聊聊你的感受，我会认真倾听。</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msgInput" placeholder="输入你的心事..." autocomplete="off">
+        <button id="sendBtn">发送</button>
+    </div>
+
+    <!-- 修复：跳回对话首页 -->
+    <a href="sas-test.html" class="back-btn">← 返回本地离线模式</a>
+    <div class="copyright">仁归 · 公益开源项目 · 数据仅限当前对话</div>
+</div>
+
+<script>
+    // 1. 读取剩余额度
+    let currentQuota = parseInt(localStorage.getItem('cloudQuota'));
+    if (isNaN(currentQuota)) currentQuota = 3;
+    document.getElementById('quota').textContent = currentQuota;
+
+    const chatBox = document.getElementById('chatBox');
+    const msgInput = document.getElementById('msgInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // 2. 核心发送逻辑
+    async function sendMessage() {
+        const text = msgInput.value.trim();
+        if (!text) return;
+
+        if (currentQuota <= 0) {
+            alert("免费体验次数已耗尽，请返回或期待后续会员功能。");
+            return;
+        }
+
+        // 渲染用户消息
+        appendMessage(text, 'user');
+        msgInput.value = '';
+        sendBtn.disabled = true;
+
+        // 扣除额度
+        currentQuota--;
+        localStorage.setItem('cloudQuota', currentQuota);
+        document.getElementById('quota').textContent = currentQuota;
+
+        // 渲染等待动画
+        const loadingId = 'loading-' + Date.now();
+        chatBox.innerHTML += `<div class="msg-ai" id="${loadingId}">正在思考中...</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+            // ⚠️ 注意：本地测试用 127.0.0.1，线上需改成你的域名
+            const API_URL = "http://127.0.0.1:5000/api/chat"; 
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+
+            if (!response.ok) throw new Error("网络请求失败");
+
+            const data = await response.json();
+            
+            document.getElementById(loadingId).remove();
+            appendMessage(data.reply, 'ai');
+
+        } catch (error) {
+            document.getElementById(loadingId).remove();
+            appendMessage("抱歉，云端服务器似乎断开了连接，请稍后再试或切回本地模式。", 'ai');
+            console.error(error);
+        } finally {
+            sendBtn.disabled = false;
+        }
+    }
+
+    // 3. 渲染气泡
+    function appendMessage(text, type) {
+        const div = document.createElement('div');
+        div.className = type === 'user' ? 'msg-user' : 'msg-ai';
+        div.textContent = text;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // 4. 绑定事件（这里是之前出致命错的地方，现已完美修复）
+    sendBtn.addEventListener('click', sendMessage);
+    msgInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>
