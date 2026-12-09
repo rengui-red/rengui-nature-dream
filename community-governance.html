@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仁归 · 社区治理与共建</title>
+    <style>
+        /* 完美复刻隐私政策页面的核心变量与样式 */
+        :root {
+            --rg-primary: #5BAA8E; --rg-primary-dark: #3D7A64; --rg-bg: #F5FBF7;
+            --rg-text: #2D3E35; --rg-text-soft: #6B7F73; --rg-border: #D4E8DD;
+            --rg-card-bg: #FFFFFF; --rg-shadow: 0 6px 24px rgba(91, 170, 142, 0.12);
+            --rg-radius: 20px; --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        }
+        body { 
+            font-family: var(--rg-font); background: var(--rg-bg); color: var(--rg-text); 
+            line-height: 1.8; margin: 0; padding: 40px 20px; display: flex; justify-content: center; 
+        }
+        .container { 
+            background: var(--rg-card-bg); max-width: 800px; width: 100%; padding: 40px; 
+            border-radius: var(--rg-radius); box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border); 
+        }
+        h1 { color: var(--rg-primary-dark); text-align: center; font-size: 1.8rem; margin-bottom: 10px; }
+        .update-date { 
+            text-align: center; color: var(--rg-text-soft); font-size: 0.85rem; 
+            margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dashed var(--rg-border); 
+        }
+        h2 { color: var(--rg-primary); font-size: 1.2rem; margin-top: 30px; margin-bottom: 15px; }
+        h3 { color: var(--rg-primary-dark); font-size: 1.05rem; margin-top: 20px; margin-bottom: 10px; }
+        p, li { color: var(--rg-text-soft); font-size: 0.95rem; margin-bottom: 12px; }
+        strong { color: var(--rg-text); }
+        
+        /* 精美的表格样式 */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+        th, td { border: 1px solid var(--rg-border); padding: 12px; text-align: left; }
+        th { background: rgba(123, 200, 164, 0.1); color: var(--rg-primary-dark); }
+        
+        /* 角色架构图（纯CSS） */
+        .role-tree { background: var(--rg-bg); padding: 20px; border-radius: 12px; border: 1px solid var(--rg-border); margin-bottom: 20px; }
+        .role-item { margin-bottom: 10px; color: var(--rg-text); font-weight: bold; }
+        .role-desc { margin-left: 20px; color: var(--rg-text-soft); font-weight: normal; font-size: 0.9rem; }
+        
+        .back-btn { 
+            display: inline-block; margin-top: 30px; padding: 10px 20px; background: var(--rg-primary); 
+            color: #fff; text-decoration: none; border-radius: 50px; font-size: 0.9rem; transition: all 0.3s; 
+        }
+        .back-btn:hover { background: var(--rg-primary-dark); }
+        .center { text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌿 仁归 · 社区治理与共建指南</h1>
+    <div class="update-date">版本 v2.1.1 · 最后更新：2026年1月</div>
+
+    <h2>一、关于我们</h2>
+    
+    <h3>1.0 项目主体与孵化方</h3>
+    <p>仁归由 <strong>上海易通和维科技有限责任公司</strong> 孵化。</p>
+    
+    <table>
+        <tr><th>项目</th><th>内容</th></tr>
+        <tr><td><strong>项目名称</strong></td><td>仁归 (Rengui)</td></tr>
+        <tr><td><strong>孵化方</strong></td><td>上海易通和维科技有限责任公司</td></tr>
+        <tr><td><strong>统一社会信用代码</strong></td><td>91310114MAKMUW813C</td></tr>
+        <tr><td><strong>公司邮箱</strong></td><td>contact@yitonghewei.com</td></tr>
+        <tr><td><strong>公司域名</strong></td><td>yitonghewei.com</td></tr>
+        <tr><td><strong>ICP备案号</strong></td><td>沪ICP备2026051000号-4</td></tr>
+        <tr><td><strong>运营方式</strong></td><td>独立运营 · 独立治理</td></tr>
+        <tr><td><strong>开源许可</strong></td><td>MIT License</td></tr>
+    </table>
+
+    <h3>1.1 角色与生态</h3>
+    <p>仁归的治理架构清晰透明，各方权责分明：</p>
+    
+    <div class="role-tree">
+        <div class="role-item">🏢 上海易通和维科技有限责任公司 (孵化方)
+            <div class="role-desc">· 提供技术底座与公司资质</div>
+            <div class="role-desc">· 不干预项目日常决策</div>
+            <div class="role-desc">· 不接触用户数据</div>
+        </div>
+        <div class="role-item" style="margin-top: 15px;">🌿 仁归项目 (独立运营)
+            <div class="role-desc">· 核心维护者：负责代码合并、版本发布</div>
+            <div class="role-desc">· 贡献者社区：参与开发、文档、翻译与测试</div>
+            <div class="role-desc">· 用户：体验产品，提交反馈与建议</div>
+        </div>
+    </div>
+
+    <h3>1.2 社区参与机制</h3>
+    <p>仁归是一个完全开放的开源项目，我们欢迎任何形式的贡献：</p>
+    <ul>
+        <li><strong>代码贡献：</strong>通过 GitHub 提交 Pull Request。在提交前，请确保阅读并签署 <code>CLA.md</code>（贡献者许可协议）。</li>
+        <li><strong>问题反馈：</strong>遇到 Bug 或有功能建议，请在 GitHub Issues 中提出，我们将及时跟进。</li>
+        <li><strong>翻译与文档：</strong>非常欢迎协助完善多语言（如日语、韩语）翻译，或优化使用手册。</li>
+    </ul>
+
+    <h3>1.3 决策与路线图</h3>
+    <p>核心维护者将根据社区反馈和项目发展，制定并公布后续版本路线图。所有重大功能更新（如引入云端大模型）均会在社区提前公示与讨论。</p>
+
+    <div class="center">
+        <a href="javascript:history.back()" class="back-btn">← 返回上一页</a>
+    </div>
+</div>
+</body>
+</html>
+
+
+
