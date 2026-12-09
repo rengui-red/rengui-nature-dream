@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 — 自我解放，修心养性，让心灵找到归处。本地优先的心理治愈与自我探索平台。">
+    <meta name="description" content="仁归 Rengui — 自我解放，修心养性，让心灵找到归处。本地优先的心理治愈与自我探索平台。">
     <meta name="theme-color" content="#5BAA8E">
-    <title>仁归 · 自然之梦 — 品牌首页</title>
+    <title>仁归 Rengui · 心灵归处</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
     <style>
         :root {
@@ -17,10 +17,10 @@
             --rg-text-soft: #6B7F73;
             --rg-border: #D4E8DD;
             --rg-card-bg: #FFFFFF;
-            --rg-shadow: 0 6px 24px rgba(91, 170, 142, 0.12);
+            --rg-shadow: 0 8px 32px rgba(91, 170, 142, 0.12);
             --rg-radius: 20px;
-            --rg-radius-sm: 12px;
-            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            --rg-radius-sm: 14px;
+            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Inter', sans-serif;
             --rg-transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,606 +28,216 @@
             font-family: var(--rg-font);
             background: var(--rg-bg);
             color: var(--rg-text);
-            line-height: 1.7;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             background-image:
-                radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.08) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 80%, rgba(91, 170, 142, 0.06) 0%, transparent 60%);
+                radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(91, 170, 142, 0.08) 0%, transparent 60%);
+            padding: 20px;
         }
 
-        /* ============ 导航栏 ============ */
-        .rg-nav {
-            width: 100%; max-width: 1200px;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 28px; position: relative; z-index: 10;
-            background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--rg-border);
-            flex-wrap: wrap; gap: 10px;
+        /* 主容器 */
+        .rg-container {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 36px 36px;
+            box-shadow: var(--rg-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            animation: rgFadeUp 0.8s ease;
         }
-        .rg-nav-logo {
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none; color: var(--rg-text);
-            font-weight: 700; font-size: 1.3rem; letter-spacing: 0.05em;
-        }
-        .rg-nav-logo svg { width: 36px; height: 36px; }
-        .rg-nav-links {
-            display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-        }
-        .rg-nav-links a {
-            text-decoration: none; color: var(--rg-text-soft);
-            font-size: 0.85rem; font-weight: 500;
-            transition: var(--rg-transition); position: relative;
-            padding: 4px 2px;
-        }
-        .rg-nav-links a:hover { color: var(--rg-primary); }
-        .rg-nav-links a::after {
-            content: ''; position: absolute; bottom: 0; left: 0;
-            width: 0; height: 2px; background: var(--rg-primary);
-            transition: var(--rg-transition); border-radius: 1px;
-        }
-        .rg-nav-links a:hover::after { width: 100%; }
-        .rg-nav-links a.rg-active { color: var(--rg-primary); }
-        .rg-nav-links a.rg-active::after { width: 100%; }
-
-        /* 新增：加入我们按钮的专属样式 */
-        .rg-nav-join {
-            background: var(--rg-primary) !important;
-            color: #fff !important;
-            padding: 8px 18px !important;
-            border-radius: 50px !important;
-            font-weight: 600 !important;
-            box-shadow: 0 4px 10px rgba(91, 170, 142, 0.3);
-            transition: var(--rg-transition) !important;
-        }
-        .rg-nav-join:hover {
-            background: var(--rg-primary-dark) !important;
-            transform: translateY(-2px);
-        }
-        .rg-nav-join::after { display: none !important; } /* 去除下划线特效 */
-
-        /* ============ 主内容 ============ */
-        .rg-main {
-            width: 100%; max-width: 1200px; flex: 1;
-            padding: 24px 28px 40px;
-            display: flex; flex-direction: column; gap: 36px;
-        }
-
-        /* ============ Hero 区域 ============ */
-        .rg-hero {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 32px; padding: 30px 0 10px; flex-wrap: wrap;
-        }
-        .rg-hero-text { flex: 1; min-width: 280px; }
-        .rg-hero-text h1 {
-            font-size: 2.8rem; font-weight: 800; letter-spacing: 0.1em;
-            line-height: 1.25; margin-bottom: 14px;
-            background: linear-gradient(135deg, var(--rg-primary-dark), var(--rg-primary), #A8D8B9);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .rg-hero-text .rg-subtitle {
-            font-size: 1.1rem; color: var(--rg-text-soft);
-            margin-bottom: 10px; font-weight: 500;
-        }
-        .rg-hero-text .rg-tagline {
-            font-size: 0.95rem; color: var(--rg-text-soft);
-            margin-bottom: 24px; line-height: 1.8;
-        }
-        .rg-hero-text .rg-tagline strong { color: var(--rg-primary-dark); }
-        .rg-hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-        .rg-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 22px; border-radius: 50px;
-            font-size: 0.9rem; font-weight: 600; text-decoration: none;
-            cursor: pointer; border: none;
-            transition: var(--rg-transition); font-family: var(--rg-font);
-        }
-        .rg-btn-primary {
-            background: var(--rg-primary); color: #fff;
-            box-shadow: 0 4px 14px rgba(91, 170, 142, 0.3);
-        }
-        .rg-btn-primary:hover {
-            background: var(--rg-primary-dark);
-            transform: translateY(-2px);
-        }
-        .rg-btn-secondary {
-            background: transparent; color: var(--rg-primary);
-            border: 2px solid var(--rg-primary-light);
-        }
-        .rg-btn-secondary:hover {
-            background: rgba(123, 200, 164, 0.1);
-            transform: translateY(-2px);
-        }
-        .rg-btn-download {
-            background: #fff; color: var(--rg-primary-dark);
-            border: 2px dashed var(--rg-primary-light);
-            box-shadow: 0 2px 10px rgba(91, 170, 142, 0.08);
-        }
-        .rg-btn-download:hover {
-            background: var(--rg-bg);
-            border-style: solid;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(91, 170, 142, 0.15);
-        }
-
-        .rg-hero-visual {
-            flex: 1; min-width: 220px; max-width: 300px;
-            display: flex; justify-content: center; margin: 0 auto;
-        }
-        .rg-logo-circle {
-            width: 180px; height: 180px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--rg-primary-light), var(--rg-primary), #A8D8B9);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 12px 40px rgba(91, 170, 142, 0.3);
-            animation: rgFloat 4s ease-in-out infinite;
-        }
-        .rg-logo-circle span {
-            font-size: 4rem; font-weight: 800; color: #fff;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-        @keyframes rgFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        /* ============ 每日箴言 ============ */
-        .rg-daily-quote {
-            text-align: center; padding: 14px 24px;
-            background: rgba(123, 200, 164, 0.08);
-            border-radius: var(--rg-radius-sm);
-            border: 1px solid var(--rg-border);
-            color: var(--rg-text-soft); font-size: 0.9rem;
-        }
-
-        /* ============ 功能卡片 ============ */
-        .rg-section-title {
-            text-align: center; font-size: 1.5rem;
-            font-weight: 700; color: var(--rg-primary-dark);
-            margin-bottom: 4px;
-        }
-        .rg-section-subtitle {
-            text-align: center; color: var(--rg-text-soft);
-            margin-bottom: 24px; font-size: 0.9rem;
-        }
-        .rg-card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
-        }
-        .rg-card {
-            background: var(--rg-card-bg); border-radius: var(--rg-radius);
-            padding: 22px 18px; box-shadow: var(--rg-shadow);
-            transition: var(--rg-transition); cursor: pointer;
-            text-decoration: none; color: var(--rg-text);
-            border: 1px solid var(--rg-border);
-            display: flex; flex-direction: column; gap: 8px;
-            position: relative; overflow: hidden;
-        }
-        .rg-card::before {
-            content: ''; position: absolute; top: 0; left: 0;
-            width: 100%; height: 3px; background: var(--rg-primary-light);
-            opacity: 0; transition: var(--rg-transition);
-        }
-        .rg-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 28px rgba(91, 170, 142, 0.18);
-            border-color: var(--rg-primary-light);
-        }
-        .rg-card:hover::before { opacity: 1; }
-        .rg-card-icon { font-size: 2rem; line-height: 1; }
-        .rg-card-title { font-size: 1rem; font-weight: 700; color: var(--rg-primary-dark); }
-        .rg-card-desc { font-size: 0.8rem; color: var(--rg-text-soft); line-height: 1.5; }
-
-        /* ============ AI对话区 ============ */
-        .rg-chat-section {
-            background: var(--rg-card-bg); border-radius: var(--rg-radius);
-            padding: 24px; box-shadow: var(--rg-shadow);
-            border: 1px solid var(--rg-border);
-        }
-        .rg-chat-header {
-            display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
-        }
-        .rg-chat-avatar {
-            width: 42px; height: 42px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--rg-primary-light), var(--rg-primary));
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem; color: #fff; flex-shrink: 0;
-        }
-        .rg-chat-header h3 { font-size: 1.1rem; color: var(--rg-primary-dark); }
-        .rg-chat-header p { font-size: 0.78rem; color: var(--rg-text-soft); }
-        .rg-chat-messages {
-            max-height: 300px; overflow-y: auto; padding: 10px 4px;
-            display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
-            scrollbar-width: thin; scrollbar-color: var(--rg-primary-light) transparent;
-        }
-        .rg-chat-messages::-webkit-scrollbar { width: 5px; }
-        .rg-chat-messages::-webkit-scrollbar-thumb { background: var(--rg-primary-light); border-radius: 10px; }
-        .rg-msg {
-            max-width: 82%; padding: 10px 16px; border-radius: 16px;
-            font-size: 0.88rem; line-height: 1.6; word-wrap: break-word;
-            animation: rgFadeIn 0.3s ease;
-        }
-        @keyframes rgFadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+        @keyframes rgFadeUp {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .rg-msg-user {
-            align-self: flex-end; background: var(--rg-primary);
-            color: #fff; border-bottom-right-radius: 4px;
+
+        /* Logo */
+        .rg-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+            animation: rgFloat 4s ease-in-out infinite;
         }
-        .rg-msg-ai {
-            align-self: flex-start; background: #F0F7F3;
-            color: var(--rg-text); border-bottom-left-radius: 4px;
+        .rg-logo svg { width: 80px; height: 80px; }
+        @keyframes rgFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
-        .rg-chat-input-wrap { display: flex; gap: 10px; }
-        .rg-chat-input-wrap input {
-            flex: 1; padding: 12px 18px; border: 2px solid var(--rg-border);
-            border-radius: 50px; font-size: 0.9rem; outline: none;
-            font-family: var(--rg-font); transition: var(--rg-transition);
-            background: var(--rg-bg); color: var(--rg-text);
+
+        /* 标题 */
+        .rg-title {
+            font-size: 2.4rem; font-weight: 800; letter-spacing: 0.1em;
+            color: var(--rg-primary-dark); margin-bottom: 4px;
+            font-family: 'PingFang SC', 'Noto Serif SC', serif;
         }
-        .rg-chat-input-wrap input:focus {
+        .rg-subtitle {
+            font-size: 1rem; color: var(--rg-text-soft);
+            margin-bottom: 8px; letter-spacing: 0.05em;
+        }
+        .rg-tagline {
+            font-size: 0.9rem; color: var(--rg-text-soft);
+            margin-bottom: 32px; line-height: 1.8; font-style: italic;
+        }
+        .rg-tagline strong { color: var(--rg-primary-dark); font-style: normal; }
+
+        /* 语言卡片 */
+        .rg-lang-grid {
+            display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;
+        }
+        .rg-lang-card {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px; background: var(--rg-card-bg);
+            border-radius: var(--rg-radius-sm); border: 2px solid var(--rg-border);
+            text-decoration: none; color: var(--rg-text);
+            transition: var(--rg-transition);
+            box-shadow: 0 2px 8px rgba(91, 170, 142, 0.06);
+            cursor: pointer;
+        }
+        .rg-lang-card:hover {
             border-color: var(--rg-primary);
-            box-shadow: 0 0 0 4px rgba(91, 170, 142, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(91, 170, 142, 0.18);
+            background: #F8FDFA;
         }
-        .rg-chat-input-wrap button {
-            padding: 12px 22px; border-radius: 50px;
-            background: var(--rg-primary); color: #fff; border: none;
-            font-size: 0.9rem; font-weight: 600; cursor: pointer;
-            font-family: var(--rg-font); transition: var(--rg-transition);
-            white-space: nowrap;
+        .rg-lang-card .lang-left { display: flex; align-items: center; gap: 14px; }
+        .rg-lang-card .lang-flag { font-size: 1.8rem; line-height: 1; }
+        .rg-lang-card .lang-name {
+            font-size: 1.1rem; font-weight: 700; color: var(--rg-primary-dark); text-align: left;
         }
-        .rg-chat-input-wrap button:hover { background: var(--rg-primary-dark); }
-
-        /* ============ 反馈按钮 ============ */
-        .rg-feedback-btns {
-            display: flex; gap: 6px; margin-top: 6px;
-            font-size: 0.72rem; align-items: center; flex-wrap: wrap;
+        .rg-lang-card .lang-sub {
+            font-size: 0.75rem; color: var(--rg-text-soft);
+            font-weight: 400; display: block; text-align: left;
         }
-        .rg-feedback-btns span { color: #aaa; }
-        .rg-fb-btn {
-            padding: 3px 10px; border-radius: 12px;
-            border: 1px solid #ddd; background: transparent;
-            cursor: pointer; font-size: 0.72rem; font-family: inherit;
-            color: #666; transition: all 0.2s ease;
+        .rg-lang-card .lang-arrow {
+            font-size: 1.2rem; color: var(--rg-primary-light);
+            transition: var(--rg-transition);
         }
-        .rg-fb-btn:hover { border-color: var(--rg-primary-light); color: var(--rg-primary); }
-        .rg-fb-btn:disabled { cursor: default; opacity: 0.5; }
-        .rg-fb-btn.rg-fb-helpful-selected {
-            background: rgba(123, 200, 164, 0.2);
-            border-color: #7BC8A4; color: #3D7A64;
-        }
-        .rg-fb-btn.rg-fb-unhelpful-selected {
-            background: rgba(255, 107, 107, 0.15);
-            border-color: #FF6B6B; color: #C62828;
+        .rg-lang-card:hover .lang-arrow {
+            transform: translateX(4px); color: var(--rg-primary);
         }
 
-        /* ============ 页脚 ============ */
+        /* 页脚 */
         .rg-footer {
-            width: 100%; max-width: 1200px; text-align: center;
-            padding: 20px 28px; color: var(--rg-text-soft);
-            font-size: 0.78rem; border-top: 1px solid var(--rg-border);
-            margin-top: auto;
+            font-size: 0.75rem; color: var(--rg-text-soft);
+            line-height: 1.8; border-top: 1px solid var(--rg-border);
+            padding-top: 20px; margin-top: 4px;
         }
         .rg-footer a { color: var(--rg-primary); text-decoration: none; }
+        .rg-footer a:hover { text-decoration: underline; }
 
-        /* ============ 响应式 ============ */
-        @media (max-width: 768px) {
-            .rg-nav { padding: 12px 14px; flex-direction: column; gap: 6px; }
-            .rg-nav-links { gap: 8px; justify-content: center; }
-            .rg-nav-links a { font-size: 0.78rem; }
-            .rg-nav-join { padding: 6px 14px !important; font-size: 0.75rem !important; }
-            .rg-main { padding: 14px 14px 24px; gap: 24px; }
-            .rg-hero { padding: 16px 0 0; gap: 20px; }
-            .rg-hero-text h1 { font-size: 2rem; }
-            .rg-logo-circle { width: 130px; height: 130px; }
-            .rg-logo-circle span { font-size: 3rem; }
-            .rg-card-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-            .rg-card { padding: 16px 14px; }
-            .rg-chat-section { padding: 16px; }
-            .rg-msg { max-width: 92%; font-size: 0.82rem; }
-            .rg-chat-input-wrap { flex-direction: column; }
-            .rg-chat-input-wrap button { padding: 10px; }
-            .footer-text { max-width: 100%; padding: 0 10px; }
-        }
-        
-        /* 页脚专用样式 */
-        .footer-text {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .rg-container { padding: 32px 20px 24px; }
+            .rg-title { font-size: 1.8rem; }
+            .rg-logo svg { width: 60px; height: 60px; }
+            .rg-lang-card { padding: 14px 18px; }
+            .rg-lang-card .lang-name { font-size: 0.95rem; }
+            .rg-lang-card .lang-flag { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ============ 顶部导航 ============ -->
-    <nav class="rg-nav">
-        <a href="index.html" class="rg-nav-logo">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/>
-                <path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/>
-                <path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/>
-                <circle cx="20" cy="20" r="3" fill="#fff"/>
+    <div class="rg-container">
+        <!-- Logo -->
+        <div class="rg-logo">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#7BC8A4;stop-opacity:1"/>
+                        <stop offset="50%" style="stop-color:#5BAA8E;stop-opacity:1"/>
+                        <stop offset="100%" style="stop-color:#A8D8B9;stop-opacity:1"/>
+                    </linearGradient>
+                    <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#A8D8B9;stop-opacity:1"/>
+                        <stop offset="100%" style="stop-color:#5BAA8E;stop-opacity:1"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="none" stroke="#7BC8A4" stroke-width="4" opacity="0.3"/>
+                <path d="M100 20C60 45 38 78 38 118c0 34 26 56 62 56s62-22 62-56c0-40-22-73-62-98z" fill="url(#leafGrad)"/>
+                <path d="M100 60C76 74 62 94 62 118c0 22 16 38 38 38s38-16 38-38c0-24-14-44-38-58z" fill="url(#innerGrad)" opacity="0.7"/>
+                <circle cx="100" cy="118" r="14" fill="#FFFFFF" opacity="0.9"/>
+                <text x="100" y="128" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="bold" fill="#3D7A64">仁</text>
             </svg>
-            仁归 · 自然之梦
-        </a>
-        <div class="rg-nav-links">
-            <a href="index.html" class="rg-active">首页</a>
-            <a href="rain-heart.html">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="music.html">🎵 音愈</a>
-            <a href="poetry.html">📝 写诗</a>
-            <a href="drawing.html">🎨 画画</a>
-            <a href="diary.html">📖 日记</a>
-            <a href="sas-test.html">💬 对话</a>
-            <a href="relax-game.html">🎮 放松</a>
-            <!-- 新增：加入我们按钮 -->
-            <a href="../../partner.html" class="rg-nav-join">🤝 加入我们</a>
         </div>
-    </nav>
 
-    <!-- ============ 主内容 ============ -->
-    <main class="rg-main">
+        <!-- 标题 -->
+        <h1 class="rg-title">仁归 · 自然之梦</h1>
+        <p class="rg-subtitle">Rengui · A Sanctuary for the Soul</p>
+        <p class="rg-tagline">
+            自我解放，修心养性，让心灵找到归处。<br>
+            <strong>数据只存本地 · 开源公益 · 永久免费</strong>
+        </p>
 
-        <!-- Hero 区域 -->
-        <section class="rg-hero">
-            <div class="rg-hero-text">
-                <h1>仁归</h1>
-                <p class="rg-subtitle">自我解放，修心养性，让心灵找到归处。</p>
-                <p class="rg-tagline">
-                    基于 <strong>本地AI</strong> 的心理治愈与自我探索平台。<br>
-                    我们相信，科技的终极意义是 <strong>温暖与陪伴</strong>。
-                </p>
-                <div class="rg-hero-buttons">
-                    <a href="rain-heart.html" class="rg-btn rg-btn-primary">🌧️ 雨点心 · 倾诉</a>
-                    <a href="star-wish.html" class="rg-btn rg-btn-secondary">⭐ 欣雨点 · 寄愿</a>
-                    <!-- 修改：一键下载地址指向本地服务器 -->
-                    <a href="../../rengui.zip" class="rg-btn rg-btn-download" title="下载完整项目包，解压后双击 index.html 即可在本地体验完整功能">
-                        📥 一键下载体验
-                    </a>
-                </div>
-            </div>
-            <div class="rg-hero-visual">
-                <div class="rg-logo-circle"><span>仁</span></div>
-            </div>
-        </section>
-
-        <!-- 每日箴言 -->
-        <div class="rg-daily-quote" id="dailyQuote">加载中…</div>
-
-        <!-- 功能卡片 -->
-        <section>
-            <h2 class="rg-section-title">🌿 心灵空间</h2>
-            <p class="rg-section-subtitle">倾诉、寄托、创造、探索 — 多元路径安放你的心</p>
-            <div class="rg-card-grid">
-                <a href="rain-heart.html" class="rg-card">
-                    <span class="rg-card-icon">🌧️</span>
-                    <span class="rg-card-title">雨点心</span>
-                    <span class="rg-card-desc">听雨抒怀，涟漪散忧，雨窗涂鸦。</span>
-                </a>
-                <a href="star-wish.html" class="rg-card">
-                    <span class="rg-card-icon">⭐</span>
-                    <span class="rg-card-title">欣雨点</span>
-                    <span class="rg-card-desc">星愿花园，摘星成诗，流星祈愿。</span>
-                </a>
-                <a href="music.html" class="rg-card">
-                    <span class="rg-card-icon">🎵</span>
-                    <span class="rg-card-title">静心音愈</span>
-                    <span class="rg-card-desc">雨声、风铃、宇宙音，自由混音。</span>
-                </a>
-                <a href="poetry.html" class="rg-card">
-                    <span class="rg-card-icon">📝</span>
-                    <span class="rg-card-title">诗意创作</span>
-                    <span class="rg-card-desc">AI起笔，续写诗意，收藏诗集。</span>
-                </a>
-                <a href="drawing.html" class="rg-card">
-                    <span class="rg-card-icon">🎨</span>
-                    <span class="rg-card-title">心灵画板</span>
-                    <span class="rg-card-desc">12色情绪调色板，自由涂鸦。</span>
-                </a>
-                <a href="diary.html" class="rg-card">
-                    <span class="rg-card-icon">📖</span>
-                    <span class="rg-card-title">心情日记</span>
-                    <span class="rg-card-desc">记录每一天的心情痕迹与温暖。</span>
-                </a>
-                <a href="sas-test.html" class="rg-card">
-                    <span class="rg-card-icon">💬</span>
-                    <span class="rg-card-title">心灵对话</span>
-                    <span class="rg-card-desc">对话式SAS测评，温柔了解自己。</span>
-                </a>
-                <a href="relax-game.html" class="rg-card">
-                    <span class="rg-card-icon">🎮</span>
-                    <span class="rg-card-title">静心放松</span>
-                    <span class="rg-card-desc">呼吸圈、释忧气球，缓释压力。</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- AI对话区（含反馈按钮） -->
-        <section class="rg-chat-section">
-            <div class="rg-chat-header">
-                <div class="rg-chat-avatar">🌿</div>
-                <div>
-                    <h3>仁归 AI 陪伴</h3>
-                    <p>本地情感引擎 · 无需联网 · 数据只存本地 · 你的反馈会帮助我更好地陪伴你</p>
-                </div>
-            </div>
-            <div class="rg-chat-messages" id="rgChatMessages">
-                <!-- 初始AI消息 -->
-                <div class="rg-msg rg-msg-ai">
-                    你好呀，我是仁归。在这里，你可以畅所欲言。无论此刻是什么心情，我都愿意倾听。🌱
-                    <div class="rg-feedback-btns">
-                        <span>这个回应：</span>
-                        <button class="rg-fb-btn" data-helpful="true" data-response-id="welcome_001">👍 有帮助</button>
-                        <button class="rg-fb-btn" data-helpful="false" data-response-id="welcome_001">👎 没帮助</button>
+        <!-- 语言选择（彻底修复版） -->
+        <div class="rg-lang-grid">
+            <a href="src/pages/index.html" class="rg-lang-card">
+                <div class="lang-left">
+                    <span class="lang-flag">🇨🇳</span>
+                    <div>
+                        <span class="lang-name">简体中文</span>
+                        <span class="lang-sub">Chinese (Simplified)</span>
                     </div>
                 </div>
-            </div>
-            <div class="rg-chat-input-wrap">
-                <input type="text" id="rgChatInput" placeholder="输入你的心事…" autocomplete="off">
-                <button id="rgChatSendBtn">发送</button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ============ 页脚 ============ -->
-    <footer class="rg-footer">
-        <div class="footer-text">
-            <!-- 修复：指向 docs 文件夹下的 html -->
-            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../docs/manifest.html">开源誓约</a> · MIT License</p>
-
-            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
-                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-                <p>
-                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a> | 
-                    <!-- 修复：指向 docs 文件夹下的 html -->
-                    <a href="../../docs/privacy.html" style="color: #888;">隐私政策</a> | 
-                    <a href="../../docs/terms.html" style="color: #888;">用户协议</a>|
-                    
-                </p>
-                <p>统一社会信用代码：91310114MAKMUW813C</p>
-                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-                   
-   
-
-                
-                <!-- 服务边界声明 -->
-                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
-                </p>
-                
-                <!-- 免责声明 -->
-                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
-               </p>
-                
-              <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ  |  DPJSZ  </p>
-            </div>
+                <span class="lang-arrow">→</span>
+            </a>
+            
+            <a href="en/pages/index.html" class="rg-lang-card">
+                <div class="lang-left">
+                    <span class="lang-flag">🇬🇧</span>
+                    <div>
+                        <span class="lang-name">English</span>
+                        <span class="lang-sub">英文版</span>
+                    </div>
+                </div>
+                <span class="lang-arrow">→</span>
+            </a>
+            
+            <a href="jp/pages/index.html" class="rg-lang-card">
+                <div class="lang-left">
+                    <span class="lang-flag">🇯🇵</span>
+                    <div>
+                        <span class="lang-name">日本語</span>
+                        <span class="lang-sub">Japanese</span>
+                    </div>
+                </div>
+                <span class="lang-arrow">→</span>
+            </a>
+            
+            <a href="kr/pages/index.html" class="rg-lang-card">
+                <div class="lang-left">
+                    <span class="lang-flag">🇰🇷</span>
+                    <div>
+                        <span class="lang-name">한국어</span>
+                        <span class="lang-sub">Korean</span>
+                    </div>
+                </div>
+                <span class="lang-arrow">→</span>
+            </a>
         </div>
-    </footer>
 
-    <!-- ============ 核心脚本 ============ -->
-    <script src="../js/core/global-config.js"></script>
-    <script src="../js/core/utils.js"></script>
-    <script src="../js/core/storage.js"></script>
-    <script src="../js/core/culture-data.js"></script>
-    <script src="../js/core/ai-core.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // ============ 每日箴言 ============
-            document.getElementById('dailyQuote').textContent = '「' + RenguiAI.getDailyQuote() + '」';
-
-            // ============ AI对话 ============
-            const chatMessages = document.getElementById('rgChatMessages');
-            const chatInput = document.getElementById('rgChatInput');
-            const chatSendBtn = document.getElementById('rgChatSendBtn');
-
-            function addMessage(text, sender, responseId) {
-                const msgDiv = document.createElement('div');
-                msgDiv.className = 'rg-msg ' + (sender === 'user' ? 'rg-msg-user' : 'rg-msg-ai');
-                msgDiv.textContent = text;
-
-                if (sender === 'ai' && responseId) {
-                    const feedbackDiv = document.createElement('div');
-                    feedbackDiv.className = 'rg-feedback-btns';
-                    feedbackDiv.innerHTML = `
-                        <span>这个回应：</span>
-                        <button class="rg-fb-btn" data-helpful="true" data-response-id="${responseId}">👍 有帮助</button>
-                        <button class="rg-fb-btn" data-helpful="false" data-response-id="${responseId}">👎 没帮助</button>
-                    `;
-
-                    feedbackDiv.querySelectorAll('.rg-fb-btn').forEach(btn => {
-                        btn.addEventListener('click', function() {
-                            const isHelpful = this.getAttribute('data-helpful') === 'true';
-                            const respId = this.getAttribute('data-response-id');
-                            
-                            RenguiAI.recordFeedback(respId, isHelpful);
-
-                            const siblings = feedbackDiv.querySelectorAll('.rg-fb-btn');
-                            siblings.forEach(b => {
-                                b.disabled = true;
-                                b.style.opacity = '0.4';
-                                b.style.cursor = 'default';
-                            });
-                            
-                            this.style.opacity = '1';
-                            if (isHelpful) {
-                                this.classList.add('rg-fb-helpful-selected');
-                            } else {
-                                this.classList.add('rg-fb-unhelpful-selected');
-                            }
-
-                            RenguiUtils.showToast(
-                                isHelpful ? '感谢你的反馈 💚 我会继续努力' : '谢谢你的反馈 🌿 我会慢慢改进'
-                            );
-                        });
-                    });
-
-                    msgDiv.appendChild(feedbackDiv);
-                }
-
-                chatMessages.appendChild(msgDiv);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-
-            function handleSend() {
-                const text = chatInput.value.trim();
-                if (!text) return;
-
-                addMessage(text, 'user');
-                chatInput.value = '';
-                
-                chatSendBtn.disabled = true;
-
-                setTimeout(function() {
-                    const responseTemplate = RenguiAI.respond(text, 'general', true);
-                    addMessage(responseTemplate.text, 'ai', responseTemplate.id);
-                    
-                    chatSendBtn.disabled = false;
-                }, 400 + Math.random() * 500);
-            }
-
-            chatSendBtn.addEventListener('click', handleSend);
-            chatInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') handleSend();
-            });
-
-            const initialFeedbackBtns = chatMessages.querySelectorAll('.rg-fb-btn');
-            initialFeedbackBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const isHelpful = this.getAttribute('data-helpful') === 'true';
-                    const respId = this.getAttribute('data-response-id');
-                    RenguiAI.recordFeedback(respId, isHelpful);
-                    
-                    const siblings = this.parentElement.querySelectorAll('.rg-fb-btn');
-                    siblings.forEach(b => {
-                        b.disabled = true;
-                        b.style.opacity = '0.4';
-                    });
-                    this.style.opacity = '1';
-                    if (isHelpful) {
-                        this.classList.add('rg-fb-helpful-selected');
-                    } else {
-                        this.classList.add('rg-fb-unhelpful-selected');
-                    }
-                    RenguiUtils.showToast(
-                        isHelpful ? '感谢你的反馈 💚' : '谢谢你的反馈 🌿'
-                    );
-                });
-            });
-        });
-    </script>
+        <!-- 页脚 -->
+        <div class="rg-footer">
+            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="docs/manifest.html">开源誓约</a> · MIT License</p>
+            <p style="margin-top:4px;">数据仅存本地 · 绝不收集隐私 · 拒绝商业化滥用</p>
+            <p style="margin-top:8px;font-size:0.7rem;color:#aaa;">
+                © 2025 仁归社区 · 
+                <a href="docs/privacy.html">隐私政策</a> · 
+                <a href="docs/legal-boundaries.html">法律边界</a> · 
+                <a href="docs/community-governance.html">社区治理</a>
+            </p>
+        </div>
+    </div>
 </body>
 </html>
+
 
 
 
