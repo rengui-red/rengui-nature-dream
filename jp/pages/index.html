@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="仁帰 (Rengui) — 自己解放、心を修め、心の帰る場所を見つける。ローカル優先の心理癒しと自己探索プラットフォーム。">
+    <title>仁帰 · 自然の夢 — ブランドホーム</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <style>
+        /* 这里直接复用了你的主 CSS 变量和核心排版样式，保证视觉 100% 一致 */
+        :root {
+            --rg-primary: #5BAA8E;
+            --rg-primary-light: #7BC8A4;
+            --rg-primary-dark: #3D7A64;
+            --rg-bg: #F5FBF7;
+            --rg-text: #2D3E35;
+            --rg-text-soft: #6B7F73;
+            --rg-border: #D4E8DD;
+            --rg-card-bg: #FFFFFF;
+            --rg-shadow: 0 6px 24px rgba(91, 170, 142, 0.12);
+            --rg-radius: 20px;
+            --rg-radius-sm: 12px;
+            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Yu Gothic', 'Meiryo', sans-serif;
+            --rg-transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--rg-font); background: var(--rg-bg); color: var(--rg-text); line-height: 1.7;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            background-image: radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.08) 0%, transparent 60%),
+                              radial-gradient(ellipse at 80% 80%, rgba(91, 170, 142, 0.06) 0%, transparent 60%);
+        }
+        .rg-nav {
+            width: 100%; max-width: 1200px; display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 28px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--rg-border); flex-wrap: wrap; gap: 10px;
+        }
+        .rg-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--rg-text); font-weight: 700; font-size: 1.3rem; }
+        .rg-nav-logo svg { width: 36px; height: 36px; }
+        .rg-nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+        .rg-nav-links a { text-decoration: none; color: var(--rg-text-soft); font-size: 0.85rem; font-weight: 500; transition: var(--rg-transition); }
+        .rg-nav-links a:hover, .rg-nav-links a.rg-active { color: var(--rg-primary); }
+        
+        .rg-main { width: 100%; max-width: 1200px; flex: 1; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 36px; }
+        .rg-hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 30px 0 10px; flex-wrap: wrap; }
+        .rg-hero-text { flex: 1; min-width: 280px; }
+        .rg-hero-text h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.25; margin-bottom: 14px; background: linear-gradient(135deg, var(--rg-primary-dark), var(--rg-primary), #A8D8B9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .rg-hero-text .rg-subtitle { font-size: 1.1rem; color: var(--rg-text-soft); margin-bottom: 10px; font-weight: 500; }
+        .rg-hero-text .rg-tagline { font-size: 0.95rem; color: var(--rg-text-soft); margin-bottom: 24px; line-height: 1.8; }
+        .rg-hero-text .rg-tagline strong { color: var(--rg-primary-dark); }
+        .rg-hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .rg-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: var(--rg-transition); font-family: var(--rg-font); }
+        .rg-btn-primary { background: var(--rg-primary); color: #fff; box-shadow: 0 4px 14px rgba(91, 170, 142, 0.3); }
+        .rg-btn-primary:hover { background: var(--rg-primary-dark); transform: translateY(-2px); }
+        .rg-btn-secondary { background: transparent; color: var(--rg-primary); border: 2px solid var(--rg-primary-light); }
+        .rg-btn-secondary:hover { background: rgba(123, 200, 164, 0.1); transform: translateY(-2px); }
+        .rg-btn-download { background: #fff; color: var(--rg-primary-dark); border: 2px dashed var(--rg-primary-light); box-shadow: 0 2px 10px rgba(91, 170, 142, 0.08); }
+        .rg-btn-download:hover { background: var(--rg-bg); border-style: solid; transform: translateY(-2px); }
+        
+        .rg-hero-visual { flex: 1; min-width: 220px; max-width: 300px; display: flex; justify-content: center; margin: 0 auto; }
+        .rg-logo-circle { width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, var(--rg-primary-light), var(--rg-primary), #A8D8B9); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 40px rgba(91, 170, 142, 0.3); animation: rgFloat 4s ease-in-out infinite; }
+        .rg-logo-circle span { font-size: 4rem; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        @keyframes rgFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        .rg-daily-quote { text-align: center; padding: 14px 24px; background: rgba(123, 200, 164, 0.08); border-radius: var(--rg-radius-sm); border: 1px solid var(--rg-border); color: var(--rg-text-soft); font-size: 0.9rem; }
+        
+        .rg-section-title { text-align: center; font-size: 1.5rem; font-weight: 700; color: var(--rg-primary-dark); margin-bottom: 4px; }
+        .rg-section-subtitle { text-align: center; color: var(--rg-text-soft); margin-bottom: 24px; font-size: 0.9rem; }
+        .rg-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .rg-card { background: var(--rg-card-bg); border-radius: var(--rg-radius); padding: 22px 18px; box-shadow: var(--rg-shadow); transition: var(--rg-transition); text-decoration: none; color: var(--rg-text); border: 1px solid var(--rg-border); display: flex; flex-direction: column; gap: 8px; }
+        .rg-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(91, 170, 142, 0.18); border-color: var(--rg-primary-light); }
+        .rg-card-icon { font-size: 2rem; line-height: 1; }
+        .rg-card-title { font-size: 1rem; font-weight: 700; color: var(--rg-primary-dark); }
+        .rg-card-desc { font-size: 0.8rem; color: var(--rg-text-soft); line-height: 1.5; }
+
+        .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 20px 28px; color: var(--rg-text-soft); font-size: 0.78rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
+        .rg-footer a { color: var(--rg-primary); text-decoration: none; }
+        .footer-text { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="rg-nav">
+        <a href="index.html" class="rg-nav-logo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
+            仁帰 · 自然の夢
+        </a>
+        <div class="rg-nav-links">
+            <a href="index.html" class="rg-active">ホーム</a>
+            <a href="#">🌧️ 雨の心</a>
+            <a href="#">⭐ 星の願い</a>
+            <a href="#">🎵 癒しの音</a>
+            <a href="#">📝 詩作</a>
+            <a href="#">🎨 お絵かき</a>
+            <a href="#">📖 日記</a>
+            <a href="#">💬 対話</a>
+            <a href="#">🎮 リラックス</a>
+        </div>
+    </nav>
+
+    <main class="rg-main">
+        <section class="rg-hero">
+            <div class="rg-hero-text">
+                <h1>仁帰</h1>
+                <p class="rg-subtitle">自己解放、心を修め、心の帰る場所を見つける。</p>
+                <p class="rg-tagline">
+                    <strong>ローカルAI</strong> による心理癒しと自己探索のプラットフォーム。<br>
+                    私たちは、テクノロジーの究極の意味は <strong>温もりと寄り添い</strong> であると信じています。
+                </p>
+                <div class="rg-hero-buttons">
+                    <a href="#" class="rg-btn rg-btn-primary">🌧️ 雨の心 · 傾聴</a>
+                    <a href="#" class="rg-btn rg-btn-secondary">⭐ 星の願い · 祈り</a>
+                    <a href="../../rengui.zip" class="rg-btn rg-btn-download" title="完全なプロジェクトパッケージをダウンロードし、解凍後に index.html をダブルクリックしてローカルで体験できます">
+                        📥 ワンクリック体験
+                    </a>
+                </div>
+            </div>
+            <div class="rg-hero-visual">
+                <div class="rg-logo-circle"><span>仁</span></div>
+            </div>
+        </section>
+
+        <div class="rg-daily-quote">「万物は並び作られ、我は以て復るを観る。」 — 老子</div>
+
+        <section>
+            <h2 class="rg-section-title">🌿 心の空間</h2>
+            <p class="rg-section-subtitle">傾聴、寄託、創造、探索 — 多様な道で心を安らげる</p>
+            <div class="rg-card-grid">
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">🌧️</span>
+                    <span class="rg-card-title">雨の心</span>
+                    <span class="rg-card-desc">雨を聴き、想いを馳せ、悩みを流す。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">⭐</span>
+                    <span class="rg-card-title">星の願い</span>
+                    <span class="rg-card-desc">星の庭、星を摘んで詩に、流れ星に祈る。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">🎵</span>
+                    <span class="rg-card-title">癒しの音</span>
+                    <span class="rg-card-desc">雨音、風鈴、宇宙の音、自由なミックス。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">📝</span>
+                    <span class="rg-card-title">詩作</span>
+                    <span class="rg-card-desc">AIが書き始め、詩を続け、詩集を収集。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">🎨</span>
+                    <span class="rg-card-title">心のキャンバス</span>
+                    <span class="rg-card-desc">12色の感情パレット、自由なお絵かき。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">📖</span>
+                    <span class="rg-card-title">心の日記</span>
+                    <span class="rg-card-desc">毎日の心の軌跡と温もりを記録。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">💬</span>
+                    <span class="rg-card-title">心の対話</span>
+                    <span class="rg-card-desc">対話式SASテスト、優しく自分を知る。</span>
+                </a>
+                <a href="#" class="rg-card">
+                    <span class="rg-card-icon">🎮</span>
+                    <span class="rg-card-title">リラックス</span>
+                    <span class="rg-card-desc">呼吸サークル、悩みを放つ風船、ストレス緩和。</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rg-footer">
+        <div class="footer-text">
+            <p>🌿 仁帰 · 開放を道とし、仁帰を心とす · <a href="../../markdown.md">オープンソースの誓い</a> · MIT License</p>
+            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
+                <p>© 2026 上海易通和维科技有限责任公司 All Rights Reserved.</p>
+                <p style="margin-top: 10px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    サービス境界の声明：当プラットフォームの「ローカルオフライン伴走」機能（日記、キャンバス、ローカル対話など）は永久に無料で、データは完全にデバイス内に保持されます。今後リリース予定の「クラウド深層AI」機能は、第三者の大規模モデル計算能力を呼び出す必要があるため、「無料体験＋付加価値サービス」のモデルを採用し、具体的な料金基準はリリース前に明確に公示されます。
+                </p>
+                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    ⚠️ 特別な注意：当プラットフォームは非営利の心理補助オープンソースプロジェクトであり、提供される機能は感情の緩和とリラックスの参考のみであり、専門的な医療または心理診断のアドバイスを構成するものではありません。深刻な心理的危機に陥った場合は、速やかに正规の医療機関を受診してください。
+                </p>
+                <p style="margin-top: 5px;">創意作成開発者：南山居士 / 尘间盲克 | 創意作成技術協力：DBJSZ | DPJSZ</p>
+                <p style="margin-top:8px;"><a href="../../index.html" style="color:#5BAA8E;">← 言語選択に戻る</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
