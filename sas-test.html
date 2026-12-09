@@ -1,236 +1,157 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 · 心灵对话 — 等你准备好了，我们聊聊。">
+    <meta name="description" content="Rengui · Mindful Chat — A gentle conversation-based SAS self-assessment.">
     <meta name="theme-color" content="#5BAA8E">
-    <title>仁归 · 心灵对话</title>
+    <title>Rengui · Mindful Chat</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
-    
-    <!-- 引入全局 CSS -->
-    <link rel="stylesheet" href="../css/main.css">
-
-    <!-- 专门针对本页面的核心样式 -->
     <style>
         :root {
             --rg-primary: #5BAA8E;
             --rg-primary-light: #7BC8A4;
             --rg-primary-dark: #3D7A64;
             --rg-bg: #F5FBF7;
+            --rg-card-bg: #FFFFFF;
             --rg-text: #2D3E35;
             --rg-text-soft: #6B7F73;
             --rg-border: #D4E8DD;
-            --rg-card-bg: #FFFFFF;
             --rg-shadow: 0 6px 24px rgba(91, 170, 142, 0.12);
             --rg-radius: 20px;
-            --rg-font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            --rg-radius-sm: 12px;
+            --rg-font: 'Inter', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif;
+            --rg-transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: var(--rg-font);
             background: var(--rg-bg);
             color: var(--rg-text);
-            line-height: 1.7;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            background-image: radial-gradient(ellipse at 20% 20%, rgba(123, 200, 164, 0.08) 0%, transparent 60%);
         }
-
-        /* 导航栏 */
-        .rg-nav { width: 100%; max-width: 1200px; display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--rg-border); flex-wrap: wrap; gap: 10px; }
-        .rg-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--rg-text); font-weight: 700; font-size: 1.3rem; }
-        .rg-nav-logo svg { width: 36px; height: 36px; }
-        .rg-nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-        .rg-nav-links a { text-decoration: none; color: var(--rg-text-soft); font-size: 0.85rem; font-weight: 500; }
-        .rg-nav-links a.rg-active { color: var(--rg-primary); }
-
-        /* 主内容区布局 */
-        .rg-main { width: 100%; max-width: 700px; flex: 1; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px; margin: 0 auto; }
-        .rg-page-title { text-align: center; margin-bottom: 4px; }
-        .rg-page-title h1 { font-size: 1.7rem; font-weight: 800; color: var(--rg-primary-dark); letter-spacing: 0.06em; margin-bottom: 4px; }
-        .rg-page-title p { color: var(--rg-text-soft); font-size: 0.9rem; }
-        
-        /* 聊天容器 */
+        .rg-nav {
+            width: 100%; max-width: 1200px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 28px; background: rgba(255,255,255,0.85);
+            border-bottom: 1px solid var(--rg-border); flex-wrap: wrap; gap: 10px;
+        }
+        .rg-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--rg-text); font-weight: 700; font-size: 1.2rem; }
+        .rg-nav-logo svg { width: 34px; height: 34px; }
+        .rg-nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .rg-nav-links a { text-decoration: none; color: var(--rg-text-soft); font-size: 0.82rem; transition: var(--rg-transition); }
+        .rg-nav-links a:hover { color: var(--rg-primary); }
+        .rg-nav-links a.rg-active { color: var(--rg-primary); font-weight: 700; }
+        .rg-main { width: 100%; max-width: 700px; flex: 1; padding: 20px 20px 32px; display: flex; flex-direction: column; gap: 16px; }
+        .rg-page-title { text-align: center; }
+        .rg-page-title h1 { font-size: 1.6rem; font-weight: 800; color: var(--rg-primary-dark); margin-bottom: 4px; }
+        .rg-page-title p { color: var(--rg-text-soft); font-size: 0.85rem; }
         .rg-chat-container {
-            background: var(--rg-card-bg); border-radius: var(--rg-radius); box-shadow: var(--rg-shadow);
-            border: 1px solid var(--rg-border); display: flex; flex-direction: column; overflow: hidden; width: 100%;
-            height: 62vh; min-height: 400px; max-height: 650px;
+            background: var(--rg-card-bg); border-radius: var(--rg-radius);
+            box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border);
+            display: flex; flex-direction: column; height: 62vh; min-height: 400px; overflow: hidden;
         }
-        .rg-chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-        .rg-msg { max-width: 82%; padding: 12px 18px; border-radius: 16px; font-size: 0.9rem; line-height: 1.6; word-wrap: break-word; display: flex; gap: 8px; align-items: flex-start; }
+        .rg-chat-messages {
+            flex: 1; overflow-y: auto; padding: 18px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .rg-msg {
+            max-width: 85%; padding: 10px 16px; border-radius: 16px;
+            font-size: 0.88rem; line-height: 1.6; word-wrap: break-word;
+            animation: rgIn 0.35s ease;
+        }
+        @keyframes rgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .rg-msg-ai { align-self: flex-start; background: #F0F7F3; color: var(--rg-text); border-bottom-left-radius: 4px; }
         .rg-msg-user { align-self: flex-end; background: var(--rg-primary); color: #fff; border-bottom-right-radius: 4px; }
-        .rg-avatar { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
-
-        /* 输入区域 */
-        .rg-input-area { display: flex; gap: 10px; padding: 15px 20px; border-top: 1px solid var(--rg-border); background: #fff; }
-        .rg-input-area input { flex: 1; padding: 12px 18px; border: 2px solid var(--rg-border); border-radius: 50px; font-size: 0.9rem; outline: none; background: var(--rg-bg); color: var(--rg-text); }
-        .rg-input-area button { padding: 12px 24px; border-radius: 50px; background: var(--rg-primary); color: #fff; border: none; font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-
-        /* 选项卡按钮 */
-        .rg-option-btn { background: #fff; border: 1px solid var(--rg-border); padding: 8px 16px; border-radius: 20px; color: var(--rg-text-soft); cursor: pointer; font-size: 0.85rem; margin: 5px 5px 0 0; transition: 0.2s; }
-        .rg-option-btn:hover { border-color: var(--rg-primary); color: var(--rg-primary); }
-
-        /* 双擎模式切换卡 */
-        .mode-switch-card { display: flex; gap: 12px; justify-content: center; margin-bottom: 4px; width: 100%; }
-        .mode-btn {
-            flex: 1; padding: 12px; border-radius: 12px; border: 2px solid var(--rg-border);
-            background: #fff; cursor: pointer; font-family: var(--rg-font); font-size: 0.9rem; font-weight: 600;
-            color: var(--rg-text-soft); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; gap: 4px;
+        .rg-options-group { display: flex; flex-direction: column; gap: 6px; align-self: flex-end; max-width: 85%; }
+        .rg-option-btn {
+            padding: 8px 16px; border-radius: 14px; border: 1.5px solid var(--rg-border);
+            background: #fff; cursor: pointer; font-size: 0.82rem; font-family: var(--rg-font);
+            color: var(--rg-text); transition: var(--rg-transition); text-align: left;
         }
-        .mode-btn:hover { border-color: var(--rg-primary-light); }
-        .mode-btn.active { border-color: var(--rg-primary); background: rgba(91, 170, 142, 0.08); color: var(--rg-primary-dark); box-shadow: 0 2px 10px rgba(91, 170, 142, 0.15); }
-        .mode-btn span.sub { font-size: 0.7rem; font-weight: 400; color: #999; }
-
-        /* 打字指示器 */
-        .rg-typing { align-self: flex-start; background: #F0F7F3; border-radius: 18px; border-bottom-left-radius: 4px; padding: 12px 18px; display: flex; gap: 6px; align-items: center; }
-        .rg-typing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rg-primary-light); animation: rgTyping 1.2s infinite; }
+        .rg-option-btn:hover { border-color: var(--rg-primary-light); background: rgba(123,200,164,0.08); }
+        .rg-option-btn:disabled { opacity: 0.5; cursor: default; }
+        .rg-option-btn.rg-selected { background: var(--rg-primary); color: #fff; border-color: var(--rg-primary); opacity: 1; }
+        .rg-input-area { padding: 12px 16px; border-top: 1px solid var(--rg-border); display: flex; gap: 8px; }
+        .rg-input-area input {
+            flex: 1; padding: 10px 16px; border: 2px solid var(--rg-border);
+            border-radius: 50px; font-size: 0.88rem; font-family: var(--rg-font); outline: none;
+        }
+        .rg-input-area input:focus { border-color: var(--rg-primary); }
+        .rg-input-area button {
+            padding: 10px 20px; border-radius: 50px; background: var(--rg-primary);
+            color: #fff; border: none; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: var(--rg-font);
+        }
+        .rg-input-area button:hover { background: var(--rg-primary-dark); }
+        .rg-typing { align-self: flex-start; background: #F0F7F3; border-radius: 16px; padding: 10px 16px; display: flex; gap: 5px; }
+        .rg-typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rg-primary-light); animation: rgTyping 1.2s infinite; }
         .rg-typing-dot:nth-child(2) { animation-delay: 0.2s; }
         .rg-typing-dot:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes rgTyping { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-8px); opacity: 1; } }
-
-        /* 进度条与结果面板 */
-        .rg-progress-bar { padding: 10px 18px; border-bottom: 1px solid var(--rg-border); display: none; align-items: center; gap: 10px; background: rgba(123, 200, 164, 0.04); }
+        @keyframes rgTyping { 0%,60%,100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-6px); opacity: 1; } }
+        .rg-progress { padding: 8px 16px; border-bottom: 1px solid var(--rg-border); display: flex; align-items: center; gap: 10px; display: none; }
         .rg-progress-track { flex: 1; height: 5px; background: #e8f0ec; border-radius: 3px; overflow: hidden; }
-        .rg-progress-fill { height: 100%; background: linear-gradient(90deg, var(--rg-primary-light), var(--rg-primary)); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
-        .rg-progress-text { font-size: 0.78rem; color: var(--rg-text-soft); white-space: nowrap; font-weight: 600; }
-        .rg-result-panel { background: var(--rg-card-bg); border-radius: var(--rg-radius); padding: 28px; box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border); text-align: center; }
-        .rg-result-score { font-size: 2.8rem; font-weight: 800; color: var(--rg-primary); margin: 12px 0; }
-        .rg-result-level { font-size: 1.2rem; font-weight: 700; padding: 8px 24px; border-radius: 30px; display: inline-block; margin-bottom: 16px; }
+        .rg-progress-fill { height: 100%; background: var(--rg-primary); border-radius: 3px; width: 0%; transition: width 0.4s; }
+        .rg-progress-text { font-size: 0.75rem; color: var(--rg-text-soft); font-weight: 600; }
+        .rg-result-panel { background: var(--rg-card-bg); border-radius: var(--rg-radius); padding: 24px; box-shadow: var(--rg-shadow); text-align: center; animation: rgIn 0.5s ease; }
+        .rg-result-score { font-size: 2.5rem; font-weight: 800; color: var(--rg-primary); margin: 8px 0; }
+        .rg-result-level { font-size: 1.1rem; font-weight: 700; padding: 6px 20px; border-radius: 25px; display: inline-block; margin-bottom: 12px; }
         .rg-level-normal { background: #E8F5E9; color: #2E7D32; }
         .rg-level-mild { background: #FFF8E1; color: #F9A825; }
         .rg-level-moderate { background: #FFF3E0; color: #EF6C00; }
         .rg-level-severe { background: #FFEBEE; color: #C62828; }
-        .rg-result-desc { color: var(--rg-text-soft); line-height: 1.8; font-size: 0.92rem; text-align: left; max-width: 560px; margin: 12px auto 0; }
-        .rg-reset-row { display: none; justify-content: center; margin-top: 8px; }
-
-        /* ============ 页脚居中核心修复 ============ */
-        .rg-footer {
-            width: 100%; max-width: 1200px; text-align: center;
-            padding: 20px 28px; color: var(--rg-text-soft);
-            font-size: 0.78rem; border-top: 1px solid var(--rg-border);
-            margin-top: auto;
-        }
+        .rg-result-desc { color: var(--rg-text-soft); font-size: 0.88rem; line-height: 1.7; text-align: left; max-width: 500px; margin: 10px auto 0; }
+        .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 16px 24px; color: var(--rg-text-soft); font-size: 0.78rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
         .rg-footer a { color: var(--rg-primary); text-decoration: none; }
-        
-        /* 新增：强制页脚文字和内容绝对居中 */
-        .footer-text {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
         @media (max-width: 768px) {
-            .rg-main { padding: 12px 12px 24px; }
-            .rg-chat-container { height: 65vh; min-height: 360px; }
-            .mode-switch-card { flex-direction: column; gap: 8px; }
-            .footer-text { padding: 0 10px; }
+            .rg-nav { padding: 10px 12px; flex-direction: column; }
+            .rg-main { padding: 10px 10px 16px; }
+            .rg-chat-container { height: 65vh; }
         }
     </style>
 </head>
 <body>
-
-    <!-- 导航栏 -->
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归 · 自然之梦
+            Rengui
         </a>
         <div class="rg-nav-links">
-            <a href="index.html">首页</a>
-            <a href="rain-heart.html">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="diary.html">📝 日记</a>
-            <a href="sas-test.html" class="rg-active">💬 对话</a>
-            <a href="relax-game.html">🎮 放松</a>
+            <a href="index.html">Home</a>
+            <a href="rain-heart.html">🌧️ Rain</a>
+            <a href="star-wish.html">⭐ Star</a>
+            <a href="diary.html">📖 Diary</a>
+            <a href="sas-test.html" class="rg-active">💬 Chat</a>
+            <a href="../../index.html">🌐 中文</a>
         </div>
     </nav>
-
-    <!-- 主内容区 -->
     <main class="rg-main">
         <div class="rg-page-title">
-            <h1>💬 心灵对话</h1>
-            <p>不催促，不评判。等你准备好了，我们就聊。</p>
+            <h1>💬 Mindful Chat</h1>
+            <p>No rush. No judgment. Whenever you're ready, we'll talk.</p>
         </div>
-
-        <!-- 模式切换卡 -->
-        <div class="mode-switch-card">
-            <button id="btn-local" class="mode-btn active" onclick="switchMode('local')">
-                🌿 本地离线陪伴
-                <span class="sub">绝对隐私 · 不联网 · 免费</span>
-            </button>
-            <button id="btn-cloud" class="mode-btn" onclick="switchMode('cloud')">
-                ✨ 云端深度 AI
-                <span class="sub">大模型驱动 · 专业心理分析</span>
-            </button>
-        </div>
-
-        <!-- 聊天框 -->
         <div class="rg-chat-container">
-            <div class="rg-progress-bar" id="progressBar">
+            <div class="rg-progress" id="progressBar">
                 <div class="rg-progress-track"><div class="rg-progress-fill" id="progressFill"></div></div>
                 <span class="rg-progress-text" id="progressText">0/20</span>
             </div>
             <div class="rg-chat-messages" id="chatMessages"></div>
             <div class="rg-input-area">
-                <input type="text" id="chatInput" placeholder="说点什么…" autocomplete="off">
-                <button id="sendBtn">发送</button>
+                <input type="text" id="chatInput" placeholder="Say something…" autocomplete="off">
+                <button id="sendBtn">Send</button>
             </div>
         </div>
-
-        <!-- 结果面板 -->
         <div id="resultPanel" style="display:none;"></div>
-        <div class="rg-reset-row" id="resetRow">
-            <button class="rg-btn rg-btn-secondary" id="resetBtn" style="background: transparent; border: 2px solid var(--rg-border); color: var(--rg-text-soft); padding: 10px 24px; border-radius: 50px; cursor: pointer;">🔄 再聊一次</button>
-        </div>
     </main>
-
-    <!-- ============ 页脚 ============ -->
     <footer class="rg-footer">
-        <!-- 核心修复：使用 footer-text 类保证绝对居中 -->
-        <div class="footer-text">
-            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
-
-            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
-                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-                <p>
-                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a> | 
-                    <a href="privacy.html" style="color: #888;">隐私政策</a> | 
-                    <a href="terms.html" style="color: #888;">用户协议</a>
-                </p>
-                <p>统一社会信用代码：91310114MAKMUW813C</p>
-                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-                
-                <!-- 服务边界声明 -->
-                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
-                </p>
-                
-                <!-- 免责声明 -->
-                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
-                </p>
-                
-                <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
-            </div>
-        </div>
+        <p>🌿 Rengui · This is not a medical diagnosis · <a href="../../markdown.md">Open Source Pledge</a> · MIT</p>
     </footer>
-
-    <!-- 核心脚本 -->
     <script src="../js/core/global-config.js"></script>
     <script src="../js/core/utils.js"></script>
     <script src="../js/core/storage.js"></script>
-    <script src="../js/core/crisis-intervention.js"></script>
-    <script src="../js/core/mental-scale.js"></script>
     <script src="../js/core/ai-core.js"></script>
-
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const chatMessages = document.getElementById('chatMessages');
@@ -240,25 +161,177 @@
             const progressFill = document.getElementById('progressFill');
             const progressText = document.getElementById('progressText');
             const resultPanel = document.getElementById('resultPanel');
-            const resetRow = document.getElementById('resetRow');
-            const resetBtn = document.getElementById('resetBtn');
 
-            let currentMode = 'local'; 
-            let mode = 'idle'; 
+            const SAS_QUESTIONS = [
+                { id: 1, text: "I feel more nervous and anxious than usual.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 2, text: "I feel afraid for no reason at all.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 3, text: "I get upset easily or feel panicky.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 4, text: "I feel like I'm falling apart and going to pieces.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 5, text: "I feel that everything is all right and nothing bad will happen.", options: [
+                    { label: 'Most or all of the time', score: 4 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'Rarely or none of the time', score: 1 }
+                ]},
+                { id: 6, text: "My arms and legs shake and tremble.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 7, text: "I am bothered by headaches, neck and back pain.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 8, text: "I feel weak and get tired easily.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 9, text: "I feel calm and can sit still easily.", options: [
+                    { label: 'Most or all of the time', score: 4 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'Rarely or none of the time', score: 1 }
+                ]},
+                { id: 10, text: "I feel my heart beating fast.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 11, text: "I am bothered by dizzy spells.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 12, text: "I have fainting spells or feel like it.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 13, text: "I can breathe in and out easily.", options: [
+                    { label: 'Most or all of the time', score: 4 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'Rarely or none of the time', score: 1 }
+                ]},
+                { id: 14, text: "I feel numbness and tingling in my fingers and toes.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 15, text: "I am bothered by stomach aches or indigestion.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 16, text: "I have to empty my bladder often.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 17, text: "My hands are usually dry and warm.", options: [
+                    { label: 'Most or all of the time', score: 4 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'Rarely or none of the time', score: 1 }
+                ]},
+                { id: 18, text: "My face gets hot and blushes.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]},
+                { id: 19, text: "I fall asleep easily and get a good night's rest.", options: [
+                    { label: 'Most or all of the time', score: 4 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'Rarely or none of the time', score: 1 }
+                ]},
+                { id: 20, text: "I have nightmares.", options: [
+                    { label: 'Rarely or none of the time', score: 1 },
+                    { label: 'A little of the time', score: 2 },
+                    { label: 'A good part of the time', score: 3 },
+                    { label: 'Most or all of the time', score: 4 }
+                ]}
+            ];
+
+            let mode = 'idle';
             let currentQuestionIndex = 0;
             let answers = {};
-            let SAS_QUESTIONS = [];
-            let SCORE_KEY = '';
+            const SCORE_KEY = RenguiConfig.getKey(RenguiConfig.STORAGE_KEYS.SAS_HISTORY);
 
-            function initPage() {
-                if (typeof RenguiMentalScale === 'undefined' || typeof RenguiConfig === 'undefined') {
-                    chatMessages.innerHTML = '<div style="color:red; text-align:center; padding: 20px;">系统核心组件未加载，请检查网络后刷新页面。</div>';
-                    return;
-                }
-                SAS_QUESTIONS = RenguiMentalScale.SAS_QUESTIONS;
-                SCORE_KEY = RenguiConfig.getKey(RenguiConfig.STORAGE_KEYS.SAS_HISTORY);
-                initChat();
+            const welcomeMessages = [
+                "Hi, I'm Rengui. 🌿",
+                "This isn't a test. There are no right or wrong answers.",
+                "I just want to talk with you about how you've been feeling this past week.",
+                "You can ask me anything, or we can just sit here. No pressure."
+            ];
+
+            const qaMap = {
+                'what': "This is a gentle conversation about how you've been feeling lately. There are 20 small topics. After we finish, I'll give you a little feedback to help you understand yourself better. Not a test at all.",
+                'how': "Very simple. I'll ask a question, and you choose the answer that feels most like you. Then we move on. About 3-5 minutes total. You can stop anytime.",
+                'anxious': "Anxiety is your body's way of telling you something needs attention. Is there something specific that's been worrying you lately?",
+                'scared': "It's okay to be scared. We can go as slowly as you need. I'm right here.",
+                'tired': "When you're tired, the last thing you need is someone pushing you. I'm not going anywhere. Talk when you're ready.",
+                'hello': "Hello! 🌿 How are you doing today?"
+            };
+
+            function addAiMessage(text) {
+                const div = document.createElement('div');
+                div.className = 'rg-msg rg-msg-ai';
+                div.textContent = text;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
             }
+
+            function addUserMessage(text) {
+                const div = document.createElement('div');
+                div.className = 'rg-msg rg-msg-user';
+                div.textContent = text;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function addTyping() {
+                const div = document.createElement('div');
+                div.className = 'rg-typing';
+                div.id = 'typingIndicator';
+                div.innerHTML = '<span class="rg-typing-dot"></span><span class="rg-typing-dot"></span><span class="rg-typing-dot"></span>';
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function removeTyping() { const t = document.getElementById('typingIndicator'); if (t) t.remove(); }
 
             function initChat() {
                 chatMessages.innerHTML = '';
@@ -267,290 +340,131 @@
                 answers = {};
                 progressBar.style.display = 'none';
                 resultPanel.style.display = 'none';
-                resetRow.style.display = 'none';
                 chatInput.disabled = false;
-                chatInput.placeholder = '说点什么…';
-
-                const welcomeMessages = [
-                    '你好呀，我是仁归。🌿',
-                    '这里没有测试，没有分数，只有一个愿意听你说话的朋友。',
-                    '你可以问我任何问题，也可以只是坐坐。'
-                ];
-
-                welcomeMessages.forEach((msg, i) => {
-                    setTimeout(() => addAiMessage(msg), i * 800);
-                });
-                setTimeout(() => {
-                    addSuggestionButtons([
-                        { text: '我们可以聊聊吗？', action: 'start_test' },
-                        { text: '这是什么？', action: 'ask_what' }
-                    ]);
-                }, welcomeMessages.length * 800 + 500);
+                welcomeMessages.forEach(function(msg, i) { setTimeout(function() { addAiMessage(msg); }, i * 800); });
             }
 
-            window.switchMode = function(m) {
-                if (mode === 'testing') {
-                    if (typeof RenguiUtils !== 'undefined' && RenguiUtils.showToast) {
-                        RenguiUtils.showToast('测评进行中，请先完成当前对话再切换哦～');
-                    } else {
-                        alert('测评进行中，请先完成当前对话再切换哦～');
-                    }
-                    return;
-                }
-
-                if (m === 'cloud') {
-                    window.location.href = "cloud-entry.html";
-                    return; 
-                }
-
-                currentMode = 'local';
-                document.getElementById('btn-local').classList.add('active');
-                document.getElementById('btn-cloud').classList.remove('active');
-                addAiMessage('🌿 已切换至：本地离线陪伴。数据不会联网，隐私绝对安全。');
-            };
-
-            function addAiMessage(text) {
-                const div = document.createElement('div');
-                div.className = 'rg-msg rg-msg-ai';
-                div.innerHTML = `<div class="rg-avatar">🌿</div><span>${RenguiUtils.escapeHtml(text)}</span>`;
-                chatMessages.appendChild(div);
-                scrollToBottom();
-            }
-
-            function addUserMessage(text) {
-                const div = document.createElement('div');
-                div.className = 'rg-msg rg-msg-user';
-                div.textContent = text;
-                chatMessages.appendChild(div);
-                scrollToBottom();
-            }
-
-            function addSuggestionButtons(suggestions) {
-                const group = document.createElement('div');
-                group.className = 'rg-options-group';
-                suggestions.forEach(s => {
-                    const btn = document.createElement('button');
-                    btn.className = 'rg-option-btn';
-                    btn.textContent = s.text;
-                    btn.addEventListener('click', () => handleSuggestion(s.action, s.text));
-                    group.appendChild(btn);
-                });
-                chatMessages.appendChild(group);
-                scrollToBottom();
-            }
-
-            function addTyping() {
-                const div = document.createElement('div');
-                div.className = 'rg-typing';
-                div.id = 'typingIndicator';
-                div.innerHTML = `<span class="rg-typing-dot"></span><span class="rg-typing-dot"></span><span class="rg-typing-dot"></span>`;
-                chatMessages.appendChild(div);
-                scrollToBottom();
-            }
-            function removeTyping() {
-                const t = document.getElementById('typingIndicator');
-                if (t) t.remove();
-            }
-            function scrollToBottom() {
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-
-            function handleSuggestion(action, text) {
+            function handleUserInput(text) {
                 addUserMessage(text);
                 addTyping();
-                setTimeout(() => {
+                setTimeout(function() {
                     removeTyping();
-                    if (action === 'start_test') {
-                        beginTest();
-                    } else if (action === 'ask_what') {
-                        addAiMessage('这是一次关于「最近一周感受」的温柔对话。有20个小话题，聊完我会给你一个小小的反馈。');
-                        setTimeout(() => addSuggestionButtons([
-                            { text: '好，我们聊聊吧', action: 'start_test' }
-                        ]), 800);
+                    if (mode === 'testing') {
+                        addAiMessage("I hear you. Let's continue with our topic, okay?");
+                        setTimeout(function() { askQuestion(currentQuestionIndex); }, 700);
+                        return;
                     }
-                }, 600);
-            }
-
-            async function handleUserInput(text) {
-                addUserMessage(text);
-                
-                if (mode === 'testing') {
-                    addTyping();
-                    setTimeout(() => {
-                        removeTyping();
-                        addAiMessage('嗯，我听到了。我们先继续刚才的话题，好吗？');
-                        setTimeout(() => askQuestion(currentQuestionIndex), 800);
-                    }, 600);
-                    return;
-                }
-
-                addTyping();
-
-                if (currentMode === 'local') {
-                    setTimeout(() => {
-                        removeTyping();
-                        let matched = false;
-                        const lower = text.toLowerCase();
-                        const qaMap = {
-                            '是什么': '这是一次关于「最近一周感受」的温柔对话...',
-                            '你好': '你好呀。🌿 今天过得怎么样？',
-                            '焦虑': '焦虑其实是我们身体的一种信号，它在提醒我们可能需要停下来看看自己。'
-                        };
-                        for (const [key, response] of Object.entries(qaMap)) {
-                            if (lower.includes(key)) {
-                                addAiMessage(response);
-                                matched = true;
-                                break;
-                            }
+                    if (mode === 'done') {
+                        addAiMessage("We've already had our chat. If you'd like to talk again, just say 'start over'.");
+                        return;
+                    }
+                    const lower = text.toLowerCase();
+                    let matched = false;
+                    for (const key in qaMap) {
+                        if (lower.includes(key)) { addAiMessage(qaMap[key]); matched = true; break; }
+                    }
+                    if (!matched) {
+                        if (lower.includes('start') || lower.includes('ready') || lower.includes('talk') || lower.includes('ok') || lower.includes('yes') || lower.includes('begin')) {
+                            beginTest();
+                        } else {
+                            addAiMessage("I'm listening. You can ask me about this chat, or just say 'start' when you're ready.");
                         }
-                        if (!matched) {
-                            if (lower.includes('聊') || lower.includes('开始')) {
-                                beginTest();
-                            } else {
-                                addAiMessage('我在听。你可以问我关于这里的事，或者直接说「聊聊吧」，我们慢慢来。🌿');
-                            }
-                        }
-                    }, 600);
-                }
+                    }
+                }, 500 + Math.random() * 500);
             }
 
             function beginTest() {
-                addAiMessage('好，我们开始。不用紧张，凭直觉选最贴近的就好。随时可以停下来。');
                 mode = 'testing';
                 progressBar.style.display = 'flex';
                 progressFill.style.width = '0%';
-                progressText.textContent = '0/' + SAS_QUESTIONS.length;
-                setTimeout(() => askQuestion(0), 1200);
+                progressText.textContent = '0/20';
+                addAiMessage("Great. Just choose the answer that feels most like you. No right or wrong. You can stop anytime.");
+                setTimeout(function() { askQuestion(0); }, 1000);
             }
 
             function askQuestion(index) {
                 if (mode !== 'testing') return;
-                if (index >= SAS_QUESTIONS.length) {
-                    finishTest();
-                    return;
-                }
+                if (index >= SAS_QUESTIONS.length) { finishTest(); return; }
                 currentQuestionIndex = index;
                 const q = SAS_QUESTIONS[index];
-
                 addTyping();
-                setTimeout(() => {
+                setTimeout(function() {
                     removeTyping();
                     addAiMessage(q.text);
                     const group = document.createElement('div');
                     group.className = 'rg-options-group';
-                    q.options.forEach(opt => {
+                    q.options.forEach(function(opt) {
                         const btn = document.createElement('button');
                         btn.className = 'rg-option-btn';
                         btn.textContent = opt.label;
                         btn.setAttribute('data-score', opt.score);
-                        btn.addEventListener('click', () => handleAnswer(btn, opt.label, opt.score));
+                        btn.addEventListener('click', function() { handleAnswer(btn, opt.label, opt.score); });
                         group.appendChild(btn);
                     });
                     chatMessages.appendChild(group);
-                    scrollToBottom();
-                }, 700);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 600 + Math.random() * 500);
             }
 
             function handleAnswer(btn, label, score) {
                 const siblings = btn.parentElement.querySelectorAll('.rg-option-btn');
-                siblings.forEach(b => { b.disabled = true; });
+                siblings.forEach(function(b) { b.disabled = true; });
                 btn.classList.add('rg-selected');
-                btn.style.opacity = '1';
-
                 answers[currentQuestionIndex + 1] = score;
                 addUserMessage(label);
-                updateProgress();
-
+                const answered = Object.keys(answers).length;
+                progressFill.style.width = (answered / 20 * 100) + '%';
+                progressText.textContent = answered + '/20';
                 addTyping();
-                setTimeout(() => {
+                setTimeout(function() {
                     removeTyping();
                     if (currentQuestionIndex + 1 >= SAS_QUESTIONS.length) {
                         finishTest();
                     } else {
-                        addAiMessage('嗯，我听到了。');
-                        setTimeout(() => askQuestion(currentQuestionIndex + 1), 900);
+                        const transitions = ["I hear you.", "Thank you for sharing.", "Okay, let's continue.", "You're doing well.", "No rush at all.", "Got it."];
+                        addAiMessage(transitions[Math.floor(Math.random() * transitions.length)]);
+                        setTimeout(function() { askQuestion(currentQuestionIndex + 1); }, 800);
                     }
-                }, 600);
-            }
-
-            function updateProgress() {
-                const answered = Object.keys(answers).filter(k => answers[k] !== null).length;
-                const pct = (answered / SAS_QUESTIONS.length) * 100;
-                progressFill.style.width = pct + '%';
-                progressText.textContent = answered + '/' + SAS_QUESTIONS.length;
+                }, 500 + Math.random() * 400);
             }
 
             function finishTest() {
                 mode = 'done';
                 progressBar.style.display = 'none';
-                addAiMessage('我们的对话结束了。谢谢你愿意和我聊这些。💚');
-                setTimeout(showResult, 1200);
+                addAiMessage("That's the end of our conversation. Thank you for sharing with me. 💚");
+                setTimeout(function() {
+                    let rawTotal = 0;
+                    for (let i = 1; i <= 20; i++) { rawTotal += (answers[i] || 1); }
+                    const standardScore = Math.round(rawTotal * 1.25);
+                    let level, className, desc;
+                    if (standardScore < 50) { level = 'Normal'; className = 'rg-level-normal'; desc = 'Your anxiety level is within the normal range. Keep taking care of yourself.'; }
+                    else if (standardScore < 60) { level = 'Mild Anxiety'; className = 'rg-level-mild'; desc = 'You may have mild anxiety. Try breathing exercises, meditation, or physical activity to relax. If it persists, consider professional help.'; }
+                    else if (standardScore < 70) { level = 'Moderate Anxiety'; className = 'rg-level-moderate'; desc = 'You may have moderate anxiety. We strongly recommend talking to a mental health professional.'; }
+                    else { level = 'Severe Anxiety'; className = 'rg-level-severe'; desc = 'You may have significant anxiety. Please reach out to a mental health professional as soon as possible. You are not alone.'; }
+                    
+                    const history = RenguiStorage.get(SCORE_KEY) || [];
+                    history.push({ score: standardScore, rawTotal: rawTotal, level: level, timestamp: new Date().toISOString() });
+                    RenguiStorage.set(SCORE_KEY, history);
+                    
+                    resultPanel.style.display = 'block';
+                    resultPanel.innerHTML = '<div class="rg-result-panel"><h3>💬 Conversation Summary</h3><div class="rg-result-score">' + standardScore + ' <span style="font-size:0.9rem;">pts</span></div><span class="rg-result-level ' + className + '">' + level + '</span><div class="rg-result-desc"><p><strong>Standard score:</strong> ' + standardScore + ' / 100</p><p>' + desc + '</p><p style="margin-top:12px;font-size:0.75rem;color:#aaa;">This is not a medical diagnosis. Please consult a professional if needed.<br>US: call or text 988 (Suicide & Crisis Lifeline).</p></div></div>';
+                    chatInput.disabled = true;
+                    resultPanel.scrollIntoView({ behavior: 'smooth' });
+                }, 1200);
             }
 
-            function showResult() {
-                const { rawTotal, standardScore } = RenguiMentalScale.calculateSAS(answers);
-                const result = RenguiMentalScale.getResultLevel(standardScore);
-
-                const history = RenguiStorage.get(SCORE_KEY) || [];
-                history.push({
-                    score: standardScore,
-                    rawTotal: rawTotal,
-                    level: result.level,
-                    timestamp: new Date().toISOString()
-                });
-                RenguiStorage.set(SCORE_KEY, history);
-
-                resultPanel.style.display = 'block';
-                resultPanel.innerHTML = `
-                    <div class="rg-result-panel">
-                        <h3 style="color:var(--rg-primary-dark);margin-bottom:8px;">💬 对话小结</h3>
-                        <div class="rg-result-score">${standardScore} <span style="font-size:1rem;font-weight:500;">分</span></div>
-                        <span class="rg-result-level ${result.className}">${result.level}</span>
-                        <div class="rg-result-desc">
-                            <p style="margin-bottom:8px;"><strong>📊 标准分：</strong>${standardScore} 分（满分100分）</p>
-                            <p>${result.desc}</p>
-                            <p style="margin-top:16px;font-size:0.85rem;color:#aaa;text-align:center;">
-                                💚 本结果仅供参考，不能替代专业诊断。<br>如需帮助，请咨询专业心理医生。
-                            </p>
-                        </div>
-                    </div>
-                `;
-                resetRow.style.display = 'flex';
-                chatInput.disabled = true;
-                chatInput.placeholder = '对话已结束';
-                resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-
-            resetBtn.addEventListener('click', () => {
-                resultPanel.style.display = 'none';
-                resetRow.style.display = 'none';
-                chatInput.disabled = false;
-                chatInput.placeholder = '说点什么…';
-                initChat();
-                if (typeof RenguiUtils !== 'undefined' && RenguiUtils.showToast) {
-                    RenguiUtils.showToast('重新开始对话 🌿');
-                }
-            });
-
-            sendBtn.addEventListener('click', () => {
+            sendBtn.addEventListener('click', function() {
                 const text = chatInput.value.trim();
                 if (!text) return;
                 chatInput.value = '';
                 handleUserInput(text);
             });
-            
-            chatInput.addEventListener('keydown', e => {
-                if (e.key === 'Enter') {
-                    const text = chatInput.value.trim();
-                    if (!text) return;
-                    chatInput.value = '';
-                    handleUserInput(text);
-                }
-            });
+            chatInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') sendBtn.click(); });
 
-            initPage();
+            initChat();
         });
     </script>
+    <script src="../js/core/crisis-intervention.js"></script>
 </body>
 </html>
 

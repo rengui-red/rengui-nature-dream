@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 · 雨点心 — 听雨抒怀，让雨水带走你的烦恼。">
+    <meta name="description" content="Rengui · Rain Heart — listen to the rain, let it carry your worries away.">
     <meta name="theme-color" content="#3D7A64">
-    <title>仁归 · 雨点心 — 听雨抒怀</title>
+    <title>Rengui · Rain Heart — Listen to the Rain</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌧️</text></svg>">
     <style>
         :root {
@@ -57,7 +57,6 @@
         .rg-page-title h1 { font-size: 1.7rem; font-weight: 800; color: var(--rg-rain-blue); letter-spacing: 0.08em; margin-bottom: 4px; }
         .rg-page-title p { color: var(--rg-text-soft); font-size: 0.9rem; }
 
-        /* 游戏Tab导航 */
         .rg-game-tabs {
             display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
             padding: 8px; background: rgba(255,255,255,0.7);
@@ -75,7 +74,6 @@
             border-color: var(--rg-rain-blue); box-shadow: 0 2px 10px rgba(42,74,90,0.25);
         }
 
-        /* 游戏面板 */
         .rg-game-panel {
             background: var(--rg-card-bg); border-radius: var(--rg-radius);
             box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border);
@@ -85,7 +83,6 @@
         .rg-game-panel h3 { color: var(--rg-rain-blue); margin-bottom: 10px; font-size: 1.05rem; }
         .rg-game-panel canvas { width: 100%; border-radius: var(--rg-radius-sm); border: 1px solid #e0e8e4; cursor: pointer; }
 
-        /* 聊天面板 */
         #panel-chat .rg-chat-messages {
             max-height: 280px; overflow-y: auto; padding: 12px 6px;
             display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
@@ -112,7 +109,6 @@
         }
         .rg-chat-input-row button:hover { background: #1E3D4A; }
 
-        /* 打字指示器 */
         .rg-typing {
             align-self: flex-start; background: #F0F5F2;
             border-radius: 16px; border-bottom-left-radius: 4px;
@@ -123,7 +119,6 @@
         .rg-typing-dot:nth-child(3) { animation-delay: 0.4s; }
         @keyframes rgTyping { 0%,60%,100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-6px); opacity: 1; } }
 
-        /* 涟漪游戏区域 */
         .rg-stone-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
         .rg-stone-input-row input {
             flex: 1; padding: 8px 14px; border: 2px solid var(--rg-border);
@@ -135,7 +130,6 @@
         }
         .rg-stone-list { max-height: 100px; overflow-y: auto; padding: 6px 4px; }
 
-        /* 按钮通用 */
         .rg-action-btn {
             padding: 8px 18px; border-radius: 25px; border: 1.5px solid var(--rg-border);
             background: transparent; cursor: pointer; font-size: 0.8rem;
@@ -144,22 +138,8 @@
         }
         .rg-action-btn:hover { border-color: var(--rg-rain-blue-light); color: var(--rg-rain-blue); }
 
-        /* 修复后的页脚样式 */
-        .rg-footer { 
-            width: 100%; max-width: 1200px; text-align: center; 
-            padding: 20px 28px; color: var(--rg-text-soft); 
-            font-size: 0.78rem; border-top: 1px solid var(--rg-border); 
-            margin-top: auto; 
-        }
+        .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 16px 28px; color: var(--rg-text-soft); font-size: 0.78rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
         .rg-footer a { color: var(--rg-primary); text-decoration: none; }
-        .rg-footer-text {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
 
         @media (max-width: 768px) {
             .rg-nav { padding: 12px 14px; flex-direction: column; gap: 8px; }
@@ -168,6 +148,9 @@
             .rg-game-panel { padding: 12px; }
             .rg-msg { max-width: 92%; font-size: 0.85rem; }
         }
+        .footer { margin-top: 12px; line-height: 1.8; }
+        .footer a { color: var(--rg-primary-dark); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -175,128 +158,109 @@
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归 · 自然之梦
+            Rengui
         </a>
         <div class="rg-nav-links">
-            <a href="index.html">首页</a>
-            <a href="rain-heart.html" class="rg-active">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="music.html">🎵 音愈</a>
-            <a href="poetry.html">📝 写诗</a>
-            <a href="drawing.html">🎨 画画</a>
-            <a href="diary.html">日记</a>
-            <a href="sas-test.html">对话</a>
+            <a href="index.html">Home</a>
+            <a href="rain-heart.html" class="rg-active">🌧️ Rain Heart</a>
+            <a href="star-wish.html">⭐ Star Wish</a>
+            <a href="music.html">🎵 Music Healing</a>
+            <a href="poetry.html">📝 Poetry</a>
+            <a href="drawing.html">🎨 Drawing</a>
+            <a href="diary.html">Diary</a>
+            <a href="sas-test.html">Dialogue</a>
         </div>
     </nav>
 
     <main class="rg-main">
         <div class="rg-page-title">
-            <h1>🌧️ 雨点心</h1>
-            <p>听雨抒怀 · 让雨水带走你的烦恼</p>
+            <h1>🌧️ Rain Heart</h1>
+            <p>Listen to the rain · Let it carry your worries away</p>
         </div>
 
-        <!-- 游戏Tab导航 -->
         <div class="rg-game-tabs">
-            <button class="rg-game-tab rg-active" data-game="chat">💬 雨夜低语</button>
-            <button class="rg-game-tab" data-game="ripple">💧 涟漪散忧</button>
-            <button class="rg-game-tab" data-game="fog">🪟 雨窗涂鸦</button>
-            <button class="rg-game-tab" data-game="umbrella">☂️ 雨巷寻伞</button>
-            <button class="rg-game-tab" data-game="mixer">🎚️ 雨声调音台</button>
+            <button class="rg-game-tab rg-active" data-game="chat">💬 Rainy Night Whispers</button>
+            <button class="rg-game-tab" data-game="ripple">💧 Ripples of Release</button>
+            <button class="rg-game-tab" data-game="fog">🪟 Rain Window Doodle</button>
+            <button class="rg-game-tab" data-game="umbrella">☂️ Umbrella Hunt</button>
+            <button class="rg-game-tab" data-game="mixer">🎚️ Rain Sound Mixer</button>
         </div>
 
-        <!-- 聊天面板 -->
         <div class="rg-game-panel" id="panel-chat" style="display:block;">
-            <h3>💬 雨夜低语</h3>
+            <h3>💬 Rainy Night Whispers</h3>
             <div class="rg-chat-messages" id="rainChatMessages"></div>
             <div class="rg-chat-input-row">
-                <input type="text" id="rainChatInput" placeholder="写下你的心事，让雨带走它…" autocomplete="off">
-                <button id="rainChatSendBtn">🌧️ 倾诉</button>
+                <input type="text" id="rainChatInput" placeholder="Write down your thoughts, let the rain carry them away…" autocomplete="off">
+                <button id="rainChatSendBtn">🌧️ Share</button>
             </div>
         </div>
 
-        <!-- 涟漪散忧面板 -->
         <div class="rg-game-panel" id="panel-ripple">
-            <h3>💧 涟漪散忧</h3>
-            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">写下烦恼，化为石子投入水中。点击水面产生涟漪，让涟漪带走石子。</p>
+            <h3>💧 Ripples of Release</h3>
+            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">Write down your worries and turn them into stones tossed into the water. Click the water to create ripples and let them carry the stones away.</p>
             <div class="rg-stone-input-row">
-                <input type="text" id="stoneInput" placeholder="写下烦恼，化为石子…" autocomplete="off">
-                <button id="stoneAddBtn">投石</button>
+                <input type="text" id="stoneInput" placeholder="Write your worry, turn it into a stone…" autocomplete="off">
+                <button id="stoneAddBtn">Toss</button>
             </div>
             <canvas id="rippleCanvas" style="height:260px;"></canvas>
             <div class="rg-stone-list" id="stoneList"></div>
         </div>
 
-        <!-- 雨窗涂鸦面板 -->
         <div class="rg-game-panel" id="panel-fog">
-            <h3>🪟 雨窗涂鸦</h3>
-            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">用手指在雾窗上划动，露出窗外的治愈风景。拨开迷雾见晴空。</p>
+            <h3>🪟 Rain Window Doodle</h3>
+            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">Swipe your finger on the foggy window to reveal the healing scenery outside. Part the mist and see the clear sky.</p>
             <canvas id="fogCanvas" style="height:300px;"></canvas>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="rg-action-btn" id="fogResetBtn">🔄 重新起雾</button>
-                <button class="rg-action-btn" id="fogSaveBtn">💾 保存涂鸦</button>
+                <button class="rg-action-btn" id="fogResetBtn">🔄 Re-fog</button>
+                <button class="rg-action-btn" id="fogSaveBtn">💾 Save Doodle</button>
             </div>
         </div>
 
-        <!-- 雨巷寻伞面板 -->
         <div class="rg-game-panel" id="panel-umbrella">
-            <h3>☂️ 雨巷寻伞</h3>
-            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">在雨幕中寻找3把隐藏的油纸伞，每把伞解锁一句治愈古诗。</p>
+            <h3>☂️ Umbrella Hunt</h3>
+            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">Find 3 hidden oil-paper umbrellas in the rain curtain. Each umbrella unlocks a healing ancient verse.</p>
             <canvas id="umbrellaCanvas" style="height:280px;"></canvas>
-            <p id="umbrellaStatus" style="font-size:0.85rem;color:var(--rg-rain-blue);margin-top:8px;text-align:center;">在雨幕中寻找隐藏的油纸伞…</p>
+            <p id="umbrellaStatus" style="font-size:0.85rem;color:var(--rg-rain-blue);margin-top:8px;text-align:center;">Search for hidden oil-paper umbrellas in the rain…</p>
             <div style="display:flex;justify-content:center;">
-                <button class="rg-action-btn" id="umbrellaResetBtn">🔄 重新寻找</button>
+                <button class="rg-action-btn" id="umbrellaResetBtn">🔄 Search Again</button>
             </div>
         </div>
 
-        <!-- 雨声调音台面板 -->
         <div class="rg-game-panel" id="panel-mixer">
-            <h3>🎚️ 雨声调音台</h3>
-            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">自由组合雨声与自然音，创造你的专属心灵声音环境。</p>
+            <h3>🎚️ Rain Sound Mixer</h3>
+            <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">Freely combine rain and nature sounds to create your own exclusive mind-sound environment.</p>
             <div id="mixerContainer"></div>
         </div>
     </main>
 
-        <footer class="rg-footer">
-        <div class="footer-text">
-            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
-            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
-                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-                <p>
-                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a>
-                    <a href="privacy.html" style="color: #888;">隐私政策</a> | 
-                    <a href="terms.html" style="color: #888;">用户协议</a>
-                </p>
-                <p>统一社会信用代码：91310114MAKMUW813C</p>
-                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
-                </p>
-                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
-                </p>
-                <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
-            </div>
+    <footer class="rg-footer">
+        <p>🌧️ Rain Heart · Let the rain carry your worries away · <a href="../../markdown.md">Open Source Pledge</a> · MIT License</p>
+
+        <div class="footer">
+            © 2026【 Rengui / Dream of Nature 】Caring for and accompanying those with physical and mental repression, mental depression, self-liberation. Cultivate the mind and nature, awaken benevolence.<br>
+            <p>Privacy Policy | User Agreement | Emergency Psychological Aid Channel</p>
+            <p>Creative Founder &amp; Developer: Nanshan Jushi / Chenjian Mangke</p>
+            <p>Creative Technical Assistant: DBJSZ</p>
+            <br>
+            <small>All layout, copy, and visual design of this project are protected by copyright.</small>
         </div>
     </footer>
 
-    <script src="../js/core/global-config.js?v=999"></script>
-    <script src="../js/core/utils.js?v=999"></script>
-    <script src="../js/core/storage.js?v=999"></script>
-    <script src="../js/core/culture-data.js?v=999"></script>
-    <script src="../js/core/ai-core.js?v=999"></script>
-    <script src="../js/core/audio-engine.js?v=999"></script>
-    <script src="../js/games/ripple-game.js?v=999"></script>
-    <script src="../js/games/fog-doodle.js?v=999"></script>
-    <script src="../js/games/umbrella-hunt.js?v=999"></script>
-    <script src="../js/games/rain-mixer.js?v=999"></script>
-    <script src="../js/pages/rain-page.js?v=999"></script>
-    <script src="../js/core/crisis-intervention.js?v=999"></script>
+    <script src="../js/core/global-config.js"></script>
+    <script src="../js/core/utils.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/culture-data.js"></script>
+    <script src="../js/core/ai-core.js"></script>
+    <script src="../js/core/audio-engine.js"></script>
+    <script src="../js/games/ripple-game.js"></script>
+    <script src="../js/games/fog-doodle.js"></script>
+    <script src="../js/games/umbrella-hunt.js"></script>
+    <script src="../js/games/rain-mixer.js"></script>
+    <script src="../js/pages/rain-page.js"></script>
+    <script src="../js/core/crisis-intervention.js"></script>
+
 </body>
 </html>
-
-
-
 
 
 

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 · 静心放松 — 呼吸圈与释忧气球，缓释环境压力。">
+    <meta name="description" content="Rengui · Mindful Relaxation — breathing circle and worry balloons to relieve environmental stress.">
     <meta name="theme-color" content="#5BAA8E">
-    <title>仁归 · 静心放松</title>
+    <title>Rengui · Mindful Relaxation</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
     <style>
         :root {
@@ -54,7 +54,7 @@
         .rg-page-title h1 { font-size: 1.7rem; font-weight: 800; color: var(--rg-primary-dark); letter-spacing: 0.06em; margin-bottom: 4px; }
         .rg-page-title p { color: var(--rg-text-soft); font-size: 0.9rem; }
 
-        /* 每日箴言 */
+        /* Daily quote */
         .rg-daily-quote {
             text-align: center; padding: 12px 20px;
             background: rgba(123, 200, 164, 0.08);
@@ -62,7 +62,7 @@
             color: var(--rg-text-soft); font-size: 0.9rem;
         }
 
-        /* 游戏Tab导航 */
+        /* Game Tab navigation */
         .rg-game-tabs {
             display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
             padding: 8px; background: rgba(255,255,255,0.7);
@@ -80,7 +80,7 @@
             border-color: var(--rg-primary); box-shadow: 0 2px 10px rgba(91, 170, 142, 0.3);
         }
 
-        /* 游戏面板 */
+        /* Game panels */
         .rg-game-panel {
             background: var(--rg-card-bg); border-radius: var(--rg-radius);
             box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border);
@@ -90,7 +90,7 @@
         .rg-game-panel h3 { color: var(--rg-primary-dark); margin-bottom: 10px; font-size: 1.05rem; }
         .rg-game-panel canvas { width: 100%; border-radius: var(--rg-radius-sm); border: 1px solid #e0e8e4; cursor: pointer; }
 
-        /* 输入行 */
+        /* Input row */
         .rg-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
         .rg-input-row input {
             flex: 1; padding: 10px 16px; border: 2px solid var(--rg-border);
@@ -105,13 +105,13 @@
         }
         .rg-input-row button:hover { background: var(--rg-primary-dark); }
 
-        /* 计数器 */
+        /* Counter */
         .rg-counter {
             text-align: center; font-size: 1rem; color: var(--rg-primary-dark);
             font-weight: 600; margin-top: 8px;
         }
 
-        /* 按钮 */
+        /* Action Button */
         .rg-action-btn {
             padding: 8px 18px; border-radius: 25px; border: 1.5px solid var(--rg-border);
             background: transparent; cursor: pointer; font-size: 0.8rem;
@@ -129,6 +129,9 @@
             .rg-game-tab { padding: 6px 12px; font-size: 0.75rem; }
             .rg-game-panel { padding: 12px; }
         }
+        .footer { margin-top: 12px; line-height: 1.8; }
+        .footer a { color: var(--rg-primary-dark); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -136,69 +139,78 @@
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归 · 自然之梦
+            Rengui
         </a>
         <div class="rg-nav-links">
-            <a href="index.html">首页</a>
-            <a href="rain-heart.html">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="music.html">🎵 音愈</a>
-            <a href="poetry.html">📝 写诗</a>
-            <a href="drawing.html">🎨 画画</a>
-            <a href="diary.html">日记</a>
-            <a href="sas-test.html">对话</a>
-            <a href="relax-game.html" class="rg-active">🎮 放松</a>
+            <a href="index.html">Home</a>
+            <a href="rain-heart.html">🌧️ Rain Heart</a>
+            <a href="star-wish.html">⭐ Star Wish</a>
+            <a href="music.html">🎵 Music Healing</a>
+            <a href="poetry.html">📝 Poetry</a>
+            <a href="drawing.html">🎨 Drawing</a>
+            <a href="diary.html">Diary</a>
+            <a href="sas-test.html">Dialogue</a>
+            <a href="relax-game.html" class="rg-active">🎮 Relax</a>
         </div>
     </nav>
 
     <main class="rg-main">
         <div class="rg-page-title">
-            <h1>🎮 静心放松</h1>
-            <p>用呼吸和释放，缓释环境压力与情绪</p>
+            <h1>🎮 Mindful Relaxation</h1>
+            <p>Relieve environmental stress and emotions through breathing and release</p>
         </div>
 
-        <!-- 每日箴言 -->
-        <div class="rg-daily-quote" id="dailyQuote">加载中…</div>
+        <!-- Daily Quote -->
+        <div class="rg-daily-quote" id="dailyQuote">Loading…</div>
 
-        <!-- 游戏Tab导航 -->
+        <!-- Game Tab navigation -->
         <div class="rg-game-tabs">
-            <button class="rg-game-tab rg-active" data-game="breath">🌸 静心呼吸圈</button>
-            <button class="rg-game-tab" data-game="balloon">🎈 释忧气球</button>
+            <button class="rg-game-tab rg-active" data-game="breath">🌸 Breathing Circle</button>
+            <button class="rg-game-tab" data-game="balloon">🎈 Worry Balloons</button>
         </div>
 
-        <!-- 呼吸圈面板 -->
+        <!-- Breathing Circle Panel -->
         <div class="rg-game-panel" id="panel-breath" style="display:block;">
-            <h3>🌸 静心呼吸圈</h3>
+            <h3>🌸 Breathing Circle</h3>
             <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">
-                跟随圆环的节奏呼吸：吸气（4秒）→ 屏息（4秒）→ 呼气（6秒）。每完成一轮，开一朵花。
+                Follow the rhythm of the circle: Inhale (4s) → Hold (4s) → Exhale (6s). Each completed cycle blooms a flower.
             </p>
             <canvas id="breathCanvas" style="height:320px;"></canvas>
             <div class="rg-counter" id="flowerCount">🌸 × 0</div>
             <div style="display:flex;justify-content:center;">
-                <button class="rg-action-btn" id="breathResetBtn">🔄 重新开始</button>
+                <button class="rg-action-btn" id="breathResetBtn">🔄 Restart</button>
             </div>
         </div>
 
-        <!-- 释忧气球面板 -->
+        <!-- Worry Balloons Panel -->
         <div class="rg-game-panel" id="panel-balloon">
-            <h3>🎈 释忧气球</h3>
+            <h3>🎈 Worry Balloons</h3>
             <p style="font-size:0.85rem;color:var(--rg-text-soft);margin-bottom:10px;">
-                写下烦恼，生成气球。点击气球放飞它，让烦恼随风飘走。
+                Write down your worries and generate balloons. Click the balloons to release them, letting your worries drift away with the wind.
             </p>
             <div class="rg-input-row">
-                <input type="text" id="worryInput" placeholder="写下你的烦恼…" autocomplete="off">
-                <button id="worryAddBtn">🎈 生成</button>
+                <input type="text" id="worryInput" placeholder="Write down your worry…" autocomplete="off">
+                <button id="worryAddBtn">🎈 Generate</button>
             </div>
             <canvas id="balloonCanvas" style="height:300px;"></canvas>
-            <div class="rg-counter" id="balloonCounter">今日已放飞：0 个气球</div>
+            <div class="rg-counter" id="balloonCounter">Released today: 0 balloons</div>
             <div style="display:flex;justify-content:center;">
-                <button class="rg-action-btn" id="balloonResetBtn">🔄 清空气球</button>
+                <button class="rg-action-btn" id="balloonResetBtn">🔄 Clear Balloons</button>
             </div>
         </div>
     </main>
 
     <footer class="rg-footer">
-        <p>🌿 仁归 · 静心放松 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
+        <p>🌿 Rengui · Mindful Relaxation · <a href="../../markdown.md">Open Source Pledge</a> · MIT License</p>
+        
+        <div class="footer">
+            © 2026【 Rengui / Dream of Nature 】Caring for and accompanying those with physical and mental repression, mental depression, self-liberation. Cultivate the mind and nature, awaken benevolence.<br>
+            <p>Privacy Policy | User Agreement | Emergency Psychological Aid Channel</p>
+            <p>Creative Founder &amp; Developer: Nanshan Jushi / Chenjian Mangke</p>
+            <p>Creative Technical Assistant: DBJSZ</p>
+            <br>
+            <small>All layout, copy, and visual design of this project are protected by copyright.</small>
+        </div>
     </footer>
 
     <script src="../js/core/global-config.js"></script>

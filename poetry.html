@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 · 诗意创作 — 用文字安放情感。">
+    <meta name="description" content="Rengui · Poetic Creation — give your emotions a place in words.">
     <meta name="theme-color" content="#5BAA8E">
-    <title>仁归 · 诗意创作</title>
+    <title>Rengui · Poetic Creation</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
     <style>
         :root {
@@ -52,20 +52,20 @@
         .rg-page-title h1 { font-size: 1.8rem; font-weight: 800; color: var(--rg-primary-dark); margin-bottom: 4px; }
         .rg-page-title p { color: var(--rg-text-soft); font-size: 0.9rem; }
 
-        /* 诗卡 */
+        /* Poem card */
         .rg-poem-card {
             background: var(--rg-card-bg); border-radius: var(--rg-radius);
             padding: 28px; box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border);
             text-align: center; line-height: 2.2; font-size: 1.1rem;
         }
         .rg-poem-card .rg-poem-text {
-            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
-            font-size: 1.3rem; line-height: 2.4; letter-spacing: 0.08em;
+            font-family: 'STKaiti', 'KaiTi', Georgia, 'Times New Roman', serif;
+            font-size: 1.3rem; line-height: 2.4; letter-spacing: 0.04em;
             color: var(--rg-primary-dark); margin-bottom: 12px;
         }
         .rg-poem-card .rg-poem-source { font-size: 0.85rem; color: var(--rg-text-soft); }
 
-        /* 关键词按钮 */
+        /* Keyword buttons */
         .rg-keywords { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
         .rg-keyword-btn {
             padding: 8px 18px; border-radius: 25px;
@@ -76,7 +76,7 @@
         .rg-keyword-btn:hover { border-color: var(--rg-primary-light); color: var(--rg-primary); }
         .rg-keyword-btn.rg-active { background: var(--rg-primary); color: #fff; border-color: var(--rg-primary); }
 
-        /* 输入区 */
+        /* Input area */
         .rg-poem-input { display: flex; gap: 12px; flex-wrap: wrap; }
         .rg-poem-input input {
             flex: 1; min-width: 200px; padding: 12px 18px;
@@ -91,16 +91,17 @@
         .rg-btn-secondary { background: transparent; color: var(--rg-text-soft); border: 2px solid var(--rg-border); }
         .rg-btn-secondary:hover { border-color: var(--rg-primary-light); color: var(--rg-primary); }
 
-        /* 用户诗集 */
+        /* Poem collection */
         .rg-poem-collection { display: flex; flex-direction: column; gap: 12px; }
         .rg-poem-item {
             background: var(--rg-card-bg); border-radius: var(--rg-radius-sm);
             padding: 16px 20px; box-shadow: 0 2px 10px rgba(91, 170, 142, 0.06);
             border: 1px solid var(--rg-border); line-height: 1.8;
+            position: relative;
         }
-        .rg-poem-item .rg-poem-item-text { font-family: 'STKaiti', 'KaiTi', '楷体', serif; font-size: 1rem; line-height: 2.2; color: var(--rg-primary-dark); }
+        .rg-poem-item .rg-poem-item-text { font-family: 'STKaiti', 'KaiTi', Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 2.2; color: var(--rg-primary-dark); }
         .rg-poem-item .rg-poem-item-date { font-size: 0.78rem; color: var(--rg-text-soft); margin-top: 6px; }
-        .rg-poem-item .rg-poem-delete { background: none; border: none; cursor: pointer; color: #ccc; float: right; font-size: 1.1rem; }
+        .rg-poem-item .rg-poem-delete { position: absolute; top: 8px; right: 10px; background: none; border: none; cursor: pointer; color: #ccc; font-size: 1.1rem; }
         .rg-poem-item .rg-poem-delete:hover { color: #FF6B6B; }
         .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 20px 32px; color: var(--rg-text-soft); font-size: 0.8rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
         @media (max-width: 768px) {
@@ -109,94 +110,88 @@
             .rg-poem-card { padding: 20px; }
             .rg-poem-card .rg-poem-text { font-size: 1.1rem; }
         }
+        .footer {
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+        .footer a { color: var(--rg-primary-dark); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归 · 自然之梦
+            Rengui
         </a>
         <div class="rg-nav-links">
-            <a href="index.html">首页</a>
-            <a href="rain-heart.html">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="music.html">🎵 音愈</a>
-            <a href="poetry.html" class="rg-active">📝 写诗</a>
-            <a href="drawing.html">🎨 画画</a>
-            <a href="diary.html">日记</a>
-            <a href="sas-test.html">对话</a>
+            <a href="index.html">Home</a>
+            <a href="rain-heart.html">🌧️ Rain Heart</a>
+            <a href="star-wish.html">⭐ Star Wish</a>
+            <a href="music.html">🎵 Music Healing</a>
+            <a href="poetry.html" class="rg-active">📝 Poetry</a>
+            <a href="drawing.html">🎨 Drawing</a>
+            <a href="diary.html">Diary</a>
+            <a href="sas-test.html">Dialogue</a>
         </div>
     </nav>
 
     <main class="rg-main">
         <div class="rg-page-title">
-            <h1>📝 诗意创作</h1>
-            <p>把情绪酿成诗句，让文字温柔地安放</p>
+            <h1>📝 Poetic Creation</h1>
+            <p>Brew your emotions into verse, let words gently hold them</p>
         </div>
 
-        <!-- 今日诗笺 -->
+        <!-- Daily poem -->
         <div class="rg-poem-card" id="dailyPoemCard">
-            <p style="font-size:0.8rem;color:var(--rg-text-soft);margin-bottom:8px;">📜 今日诗笺</p>
-            <div class="rg-poem-text" id="dailyPoemText">加载中…</div>
+            <p style="font-size:0.8rem;color:var(--rg-text-soft);margin-bottom:8px;">📜 Poem of the Day</p>
+            <div class="rg-poem-text" id="dailyPoemText">Loading…</div>
             <div class="rg-poem-source" id="dailyPoemSource"></div>
         </div>
 
-        <!-- 关键词 -->
+        <!-- Keywords -->
         <div class="rg-keywords" id="keywordRow">
-            <button class="rg-keyword-btn" data-emotion="sadness">🌧️ 忧愁</button>
-            <button class="rg-keyword-btn" data-emotion="anxiety">😰 焦虑</button>
-            <button class="rg-keyword-btn" data-emotion="loneliness">🌙 孤独</button>
-            <button class="rg-keyword-btn" data-emotion="hope">🌟 希望</button>
-            <button class="rg-keyword-btn" data-emotion="love">💚 爱</button>
-            <button class="rg-keyword-btn" data-emotion="calm">🍃 平静</button>
-            <button class="rg-keyword-btn" data-emotion="gratitude">🙏 感恩</button>
+            <button class="rg-keyword-btn" data-emotion="sadness">🌧️ Sorrow</button>
+            <button class="rg-keyword-btn" data-emotion="anxiety">😰 Anxiety</button>
+            <button class="rg-keyword-btn" data-emotion="loneliness">🌙 Loneliness</button>
+            <button class="rg-keyword-btn" data-emotion="hope">🌟 Hope</button>
+            <button class="rg-keyword-btn" data-emotion="love">💚 Love</button>
+            <button class="rg-keyword-btn" data-emotion="calm">🍃 Calm</button>
+            <button class="rg-keyword-btn" data-emotion="gratitude">🙏 Gratitude</button>
         </div>
 
-        <!-- 自定义输入 -->
+        <!-- Custom input -->
         <div class="rg-poem-input">
-            <input type="text" id="poemInput" placeholder="写下你的心情，AI为你起笔…" autocomplete="off">
-            <button class="rg-btn rg-btn-primary" id="generatePoemBtn">🖋️ 起笔</button>
+            <input type="text" id="poemInput" placeholder="Write down your feelings, let AI begin…" autocomplete="off">
+            <button class="rg-btn rg-btn-primary" id="generatePoemBtn">🖋️ Begin</button>
         </div>
 
-        <!-- 续写区 -->
+        <!-- Continue writing area -->
         <div class="rg-poem-card" id="continueCard" style="display:none;">
-            <p style="font-size:0.8rem;color:var(--rg-text-soft);margin-bottom:8px;">🖋️ 你来续写</p>
+            <p style="font-size:0.8rem;color:var(--rg-text-soft);margin-bottom:8px;">🖋️ You continue</p>
             <div class="rg-poem-text" id="aiFirstLine"></div>
             <div class="rg-poem-input" style="margin-top:12px;">
-                <input type="text" id="continueInput" placeholder="续写下一句…" autocomplete="off">
-                <button class="rg-btn rg-btn-secondary" id="finishPoemBtn">完成</button>
+                <input type="text" id="continueInput" placeholder="Write the next line…" autocomplete="off">
+                <button class="rg-btn rg-btn-secondary" id="finishPoemBtn">Finish</button>
             </div>
         </div>
 
-        <!-- 我的诗集 -->
+        <!-- My poetry collection -->
         <div class="rg-poem-collection">
-            <h3 style="color:var(--rg-primary-dark);text-align:center;">📖 我的诗集</h3>
+            <h3 style="color:var(--rg-primary-dark);text-align:center;">📖 My Poetry</h3>
             <div id="poemCollection"></div>
         </div>
     </main>
 
-        <footer class="rg-footer">
-        <div class="footer-text">
-            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
-            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
-                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-                <p>
-                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a> 
-                    <a href="privacy.html" style="color: #888;">隐私政策</a> | 
-                    <a href="terms.html" style="color: #888;">用户协议</a>
-                </p>
-                <p>统一社会信用代码：91310114MAKMUW813C</p>
-                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
-                </p>
-                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
-                </p>
-                <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
-            </div>
+    <footer class="rg-footer">
+        <p>🌿 Rengui · With openness as the path, with benevolence as the heart · <a href="../../markdown.md">Open Source Pledge</a> · MIT License</p>
+        <div class="footer">
+            © 2026【 Rengui / Dream of Nature 】Caring for and accompanying those with physical and mental repression, mental depression, self-liberation. Cultivate the mind and nature, awaken benevolence.<br>
+            <p>Privacy Policy | User Agreement | Emergency Psychological Aid Channel</p>
+            <p>Creative Founder &amp; Developer: Nanshan Jushi / Chenjian Mangke</p>
+            <p>Creative Technical Assistant: DBJSZ</p>
+            <br>
+            <small>All layout, copy, and visual design of this project are protected by copyright.</small>
         </div>
     </footer>
 
@@ -207,7 +202,23 @@
     <script src="../js/core/ai-core.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const POEM_KEY = RenguiConfig.getKey('poem_collection');
+            const POEM_KEY = (typeof RenguiConfig !== 'undefined' && RenguiConfig.getKey)
+                ? RenguiConfig.getKey('poem_collection')
+                : 'rengui_poem_collection';
+
+            // Fallbacks if external scripts are missing
+            const Storage = (typeof RenguiStorage !== 'undefined' && RenguiStorage.get) ? RenguiStorage : {
+                get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e) { return []; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+            };
+            const Utils = (typeof RenguiUtils !== 'undefined' && RenguiUtils.showToast) ? RenguiUtils : {
+                showToast(msg) { alert(msg); },
+                formatDateTime(ts) { try { return new Date(ts).toLocaleString(); } catch(e) { return ts; } },
+                escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); },
+                randomPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+            };
+            const Culture = (typeof RenguiCulture !== 'undefined') ? RenguiCulture : null;
+
             const dailyPoemText = document.getElementById('dailyPoemText');
             const dailyPoemSource = document.getElementById('dailyPoemSource');
             const keywordRow = document.getElementById('keywordRow');
@@ -218,86 +229,100 @@
             const continueInput = document.getElementById('continueInput');
             const finishPoemBtn = document.getElementById('finishPoemBtn');
             const poemCollection = document.getElementById('poemCollection');
-            
+
             let currentFirstLine = '';
             let selectedEmotion = '';
 
-            // 诗歌生成库
+            // English poem starters
             const poemStarters = {
                 sadness: [
-                    '雨水轻轻落在心上，',
-                    '夜深了，思绪如潮水涌来，',
-                    '那天的风，吹散了最后一丝暖意，',
-                    '窗外的雨停了，心里的雨还在下，'
+                    'Rain falls softly on the heart,',
+                    'The night is deep, thoughts surge like tide,',
+                    'That day the wind blew away the last warmth,',
+                    'The rain outside has stopped, but the rain inside goes on,'
                 ],
                 anxiety: [
-                    '风在耳边呼啸，心却悬在半空，',
-                    '明日未至，今日已如针尖，',
-                    '呼吸间，时间被拉得很长很长，',
-                    '脚步匆忙，却不知要走向哪里，'
+                    'The wind howls by, yet the heart hangs mid-air,',
+                    'Tomorrow has not come, today is like a needle tip,',
+                    'Between breaths, time stretches long and longer,',
+                    'Footsteps hurry, yet not knowing where to go,'
                 ],
                 loneliness: [
-                    '城市的灯很亮，影子却很长，',
-                    '人海之中，我是一座孤岛，',
-                    '月亮很圆，照着一个人的窗，',
-                    '热闹是他们的，我只有风声，'
+                    'The city lights are bright, but shadows stretch long,',
+                    'In the sea of people, I am a lonely island,',
+                    'The moon is full, shining on a single window,',
+                    'The bustle belongs to them, I only have the wind,'
                 ],
                 hope: [
-                    '太阳照常升起，光落在肩上，',
-                    '种子在土里悄悄发芽，',
-                    '星星在夜空中写下答案，',
-                    '明天的路，会有花开，'
+                    'The sun rises as always, light falls on the shoulders,',
+                    'Seeds quietly sprout beneath the soil,',
+                    'Stars write answers in the night sky,',
+                    'On tomorrow\'s road, flowers will bloom,'
                 ],
                 love: [
-                    '你的笑容，是春天最早的花，',
-                    '心与心之间，有一条暖流，',
-                    '世间万物，都不及你眼眸温柔，',
-                    '爱如细雨，润物无声，'
+                    'Your smile is the earliest flower of spring,',
+                    'Between heart and heart, there is a warm current,',
+                    'Nothing in the world is as gentle as your eyes,',
+                    'Love is like fine rain, moistening things silently,'
                 ],
                 calm: [
-                    '风吹过湖面，不留一丝痕迹，',
-                    '云在天上慢慢走，心在风里轻轻荡，',
-                    '午后阳光正好，时光安静如诗，',
-                    '一杯茶，一本书，一个下午，'
+                    'The wind crosses the lake, leaving no trace,',
+                    'Clouds drift slowly above, the heart sways gently in the wind,',
+                    'The afternoon sun is just right, time is quiet as a poem,',
+                    'A cup of tea, a book, an afternoon,'
                 ],
                 gratitude: [
-                    '感谢每一次相遇，如星辰交汇，',
-                    '平凡的日子里，藏着最深的温柔，',
-                    '谢谢你，出现在我的生命里，',
-                    '那些看似微小的光，照亮了我，'
+                    'Thank every encounter, like stars converging,',
+                    'In ordinary days hide the deepest tenderness,',
+                    'Thank you for appearing in my life,',
+                    'Those seemingly tiny lights illuminated me,'
                 ]
             };
 
-            // 每日诗笺
+            // Daily poem
             function loadDailyPoem() {
-                const allPoems = [...RenguiCulture.rainPoems.sadness, ...RenguiCulture.rainPoems.anxiety, 
-                    ...RenguiCulture.rainPoems.loneliness, ...RenguiCulture.rainPoems.default, 
-                    ...RenguiCulture.starPoems];
-                const poem = RenguiUtils.randomPick(allPoems);
-                dailyPoemText.textContent = '「' + poem.quote + '」';
+                let pool = [];
+                if (Culture && Culture.rainPoems) {
+                    pool = [
+                        ...(Culture.rainPoems.sadness || []),
+                        ...(Culture.rainPoems.anxiety || []),
+                        ...(Culture.rainPoems.loneliness || []),
+                        ...(Culture.rainPoems.default || []),
+                        ...(Culture.starPoems || [])
+                    ];
+                }
+                // Fallback English quotes if culture data missing or empty
+                if (!pool.length) {
+                    pool = [
+                        { quote: 'The wound is the place where the light enters you.', author: 'Rumi' },
+                        { quote: 'In the midst of winter, I found there was, within me, an invincible summer.', author: 'Albert Camus' },
+                        { quote: 'The only way out is through.', author: 'Robert Frost' },
+                        { quote: 'You are not alone in the dark; even the stars need the night to shine.', author: 'Unknown' }
+                    ];
+                }
+                const poem = Utils.randomPick(pool);
+                dailyPoemText.textContent = '「' + (poem.quote || '') + '」';
                 dailyPoemSource.textContent = '— ' + (poem.author || poem.interpretation || '');
             }
 
-            // 关键词选择
+            // Keyword selection
             keywordRow.querySelectorAll('.rg-keyword-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     keywordRow.querySelectorAll('.rg-keyword-btn').forEach(b => b.classList.remove('rg-active'));
                     btn.classList.add('rg-active');
                     selectedEmotion = btn.getAttribute('data-emotion');
-                    // 自动生成第一句
                     generateFirstLine(selectedEmotion);
                 });
             });
 
-            // 自定义生成
+            // Custom generation
             generatePoemBtn.addEventListener('click', function() {
                 const text = poemInput.value.trim();
                 if (text) {
-                    // 根据关键词检测情感
                     const emotion = detectEmotion(text);
                     generateFirstLine(emotion);
                 } else {
-                    RenguiUtils.showToast('请先写下一些心情～');
+                    Utils.showToast('Please write some feelings first～');
                 }
             });
             poemInput.addEventListener('keydown', function(e) {
@@ -305,15 +330,15 @@
             });
 
             function detectEmotion(text) {
-                const lower = text;
+                const lower = text.toLowerCase();
                 for (const [emotion, keywords] of Object.entries({
-                    sadness: ['难过', '伤心', '哭', '泪', '痛'],
-                    anxiety: ['焦虑', '紧张', '害怕', '不安', '压'],
-                    loneliness: ['孤独', '寂寞', '一个人', '无人'],
-                    hope: ['希望', '期待', '向往', '未来'],
-                    love: ['爱', '喜欢', '温暖', '幸福'],
-                    calm: ['平静', '安静', '放松', '舒服'],
-                    gratitude: ['感谢', '谢谢', '感恩']
+                    sadness: ['sad', 'sorrow', 'cry', 'tears', 'pain', 'hurt', 'grief'],
+                    anxiety: ['anxious', 'nervous', 'afraid', 'fear', 'worried', 'stress', 'panic'],
+                    loneliness: ['lonely', 'alone', 'solitude', 'isolated', 'nobody'],
+                    hope: ['hope', 'expect', 'wish', 'future', 'dream', 'light'],
+                    love: ['love', 'like', 'warm', 'happy', 'joy', 'affection'],
+                    calm: ['calm', 'quiet', 'relax', 'peace', 'still', 'comfort'],
+                    gratitude: ['grateful', 'thank', 'thanks', 'appreciate']
                 })) {
                     if (keywords.some(k => lower.includes(k))) return emotion;
                 }
@@ -322,55 +347,55 @@
 
             function generateFirstLine(emotion) {
                 const pool = poemStarters[emotion] || poemStarters.calm;
-                currentFirstLine = RenguiUtils.randomPick(pool);
+                currentFirstLine = Utils.randomPick(pool);
                 continueCard.style.display = 'block';
                 aiFirstLine.textContent = currentFirstLine;
                 continueInput.value = '';
-                continueInput.placeholder = '续写下一句…';
+                continueInput.placeholder = 'Write the next line…';
                 continueInput.focus();
                 continueCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
 
-            // 完成诗歌
+            // Finish poem
             finishPoemBtn.addEventListener('click', function() {
                 const secondLine = continueInput.value.trim();
                 if (!secondLine) {
-                    RenguiUtils.showToast('续写一句吧～');
+                    Utils.showToast('Please write the next line～');
                     return;
                 }
                 const fullPoem = currentFirstLine + '\n' + secondLine;
                 savePoem(fullPoem);
                 continueCard.style.display = 'none';
                 poemInput.value = '';
-                RenguiUtils.showToast('诗已成篇 📝');
+                Utils.showToast('Poem complete 📝');
             });
             continueInput.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter') finishPoemBtn.click();
             });
 
             function savePoem(text) {
-                const poems = RenguiStorage.get(POEM_KEY) || [];
+                const poems = Storage.get(POEM_KEY) || [];
                 poems.push({
                     text: text,
                     timestamp: new Date().toISOString()
                 });
-                RenguiStorage.set(POEM_KEY, poems);
+                Storage.set(POEM_KEY, poems);
                 renderCollection();
             }
 
             function renderCollection() {
-                const poems = RenguiStorage.get(POEM_KEY) || [];
+                const poems = Storage.get(POEM_KEY) || [];
                 if (poems.length === 0) {
-                    poemCollection.innerHTML = '<p style="text-align:center;color:var(--rg-text-soft);">还没有诗作，开始写第一首吧～</p>';
+                    poemCollection.innerHTML = '<p style="text-align:center;color:var(--rg-text-soft);">No poems yet, write your first one～</p>';
                     return;
                 }
                 poems.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
                 let html = '';
                 poems.forEach(p => {
-                    const dateStr = RenguiUtils.formatDateTime(p.timestamp);
+                    const dateStr = Utils.formatDateTime(p.timestamp);
                     html += `<div class="rg-poem-item">
                         <button class="rg-poem-delete" data-timestamp="${p.timestamp}">🗑️</button>
-                        <div class="rg-poem-item-text">${RenguiUtils.escapeHtml(p.text).replace(/\n/g, '<br>')}</div>
+                        <div class="rg-poem-item-text">${Utils.escapeHtml(p.text).replace(/\n/g, '<br>')}</div>
                         <div class="rg-poem-item-date">${dateStr}</div>
                     </div>`;
                 });
@@ -384,18 +409,21 @@
             }
 
             function deletePoem(timestamp) {
-                let poems = RenguiStorage.get(POEM_KEY) || [];
+                let poems = Storage.get(POEM_KEY) || [];
                 poems = poems.filter(p => p.timestamp !== timestamp);
-                RenguiStorage.set(POEM_KEY, poems);
+                Storage.set(POEM_KEY, poems);
                 renderCollection();
-                RenguiUtils.showToast('已删除');
+                Utils.showToast('Deleted');
             }
 
             loadDailyPoem();
             renderCollection();
         });
     </script>
+    <script src="../js/core/crisis-intervention.js"></script>
 </body>
 </html>
+
+
 
 

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="仁归 · 心灵画板 — 用色彩表达情绪。">
+    <meta name="description" content="Rengui · Mind Canvas — express emotions with colors.">
     <meta name="theme-color" content="#5BAA8E">
-    <title>仁归 · 心灵画板</title>
+    <title>Rengui · Mind Canvas</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
     <style>
         :root {
@@ -52,7 +52,7 @@
         .rg-page-title h1 { font-size: 1.8rem; font-weight: 800; color: var(--rg-primary-dark); margin-bottom: 4px; }
         .rg-page-title p { color: var(--rg-text-soft); font-size: 0.9rem; }
 
-        /* 画布容器 */
+        /* Canvas container */
         .rg-canvas-wrap {
             background: var(--rg-card-bg); border-radius: var(--rg-radius);
             box-shadow: var(--rg-shadow); border: 1px solid var(--rg-border);
@@ -84,6 +84,7 @@
             background: #fff;
             cursor: crosshair;
             touch-action: none;
+            display: block;
         }
         .rg-canvas-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .rg-btn { padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; transition: var(--rg-transition); font-family: var(--rg-font); }
@@ -92,16 +93,16 @@
         .rg-btn-secondary { background: transparent; color: var(--rg-text-soft); border: 2px solid var(--rg-border); }
         .rg-btn-secondary:hover { border-color: var(--rg-primary-light); color: var(--rg-primary); }
 
-        /* 画作收藏 */
+        /* Art gallery */
         .rg-art-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
         .rg-art-item {
             background: var(--rg-card-bg); border-radius: var(--rg-radius-sm);
             padding: 10px; box-shadow: 0 2px 10px rgba(91, 170, 142, 0.08);
-            border: 1px solid var(--rg-border); text-align: center;
+            border: 1px solid var(--rg-border); text-align: center; position: relative;
         }
         .rg-art-item img { width: 100%; border-radius: 8px; border: 1px solid #eee; }
         .rg-art-item .rg-art-date { font-size: 0.75rem; color: var(--rg-text-soft); margin-top: 6px; }
-        .rg-art-item .rg-art-delete { background: none; border: none; cursor: pointer; color: #ccc; font-size: 1rem; }
+        .rg-art-item .rg-art-delete { position: absolute; top: 6px; right: 6px; background: rgba(255,255,255,0.85); border: none; cursor: pointer; color: #ccc; font-size: 1rem; border-radius: 50%; width: 26px; height: 26px; }
         .rg-art-item .rg-art-delete:hover { color: #FF6B6B; }
         .rg-footer { width: 100%; max-width: 1200px; text-align: center; padding: 20px 32px; color: var(--rg-text-soft); font-size: 0.8rem; border-top: 1px solid var(--rg-border); margin-top: auto; }
         @media (max-width: 768px) {
@@ -109,72 +110,65 @@
             .rg-main { padding: 12px 12px 24px; }
             canvas#drawingCanvas { height: 300px; }
         }
+        .footer {
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+        .footer a { color: var(--rg-primary-dark); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <nav class="rg-nav">
         <a href="index.html" class="rg-nav-logo">
             <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#7BC8A4" opacity="0.3"/><path d="M20 5C12 10 8 16 8 24c0 6 5 10 12 10s12-4 12-10c0-8-4-14-12-19z" fill="#5BAA8E"/><path d="M20 30c-4-2-6-6-6-10 0-3 2-5 6-5s6 2 6 5c0 4-2 8-6 10z" fill="#A8D8B9"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
-            仁归 · 自然之梦
+            Rengui
         </a>
         <div class="rg-nav-links">
-            <a href="index.html">首页</a>
-            <a href="rain-heart.html">🌧️ 雨点心</a>
-            <a href="star-wish.html">⭐ 欣雨点</a>
-            <a href="music.html">🎵 音愈</a>
-            <a href="poetry.html">📝 写诗</a>
-            <a href="drawing.html" class="rg-active">🎨 画画</a>
-            <a href="diary.html">日记</a>
-            <a href="sas-test.html">对话</a>
+            <a href="index.html">Home</a>
+            <a href="rain-heart.html">🌧️ Rain Heart</a>
+            <a href="star-wish.html">⭐ Star Wish</a>
+            <a href="music.html">🎵 Music Healing</a>
+            <a href="poetry.html">📝 Poetry</a>
+            <a href="drawing.html" class="rg-active">🎨 Drawing</a>
+            <a href="diary.html">Diary</a>
+            <a href="sas-test.html">Dialogue</a>
         </div>
     </nav>
 
     <main class="rg-main">
         <div class="rg-page-title">
-            <h1>🎨 心灵画板</h1>
-            <p>让色彩替你说出那些无法言说的情绪</p>
+            <h1>🎨 Mind Canvas</h1>
+            <p>Let colors speak the emotions you cannot put into words</p>
         </div>
 
         <div class="rg-canvas-wrap">
             <div class="rg-canvas-toolbar" id="toolbar">
-                <!-- 颜色由JS生成 -->
+                <!-- Colors generated by JS -->
             </div>
             <canvas id="drawingCanvas"></canvas>
             <div class="rg-canvas-actions">
-                <button class="rg-btn rg-btn-primary" id="saveArtBtn">💾 保存画作</button>
-                <button class="rg-btn rg-btn-secondary" id="clearCanvasBtn">🧹 清空</button>
-                <button class="rg-btn rg-btn-secondary" id="undoBtn">↩️ 撤销</button>
+                <button class="rg-btn rg-btn-primary" id="saveArtBtn">💾 Save Artwork</button>
+                <button class="rg-btn rg-btn-secondary" id="clearCanvasBtn">🧹 Clear</button>
+                <button class="rg-btn rg-btn-secondary" id="undoBtn">↩️ Undo</button>
             </div>
         </div>
 
-        <!-- 画作收藏 -->
+        <!-- Art Collection -->
         <div class="rg-art-gallery" id="artGallery"></div>
     </main>
 
-        <footer class="rg-footer">
-        <div class="footer-text">
-            <p>🌿 仁归 · 以开放为径，以仁归为心 · <a href="../../markdown.md">开源誓约</a> · MIT License</p>
-            <div style="margin-top: 15px; color: #888; font-size: 0.75rem; line-height: 1.8; width: 100%;">
-                <p>© 2026 上海易通和维科技有限责任公司 版权所有 · 保留所有权利。</p>
-                <p>
-                    <a href="https://beian.miit.gov.cn" target="_blank" style="color: #888;">沪ICP备2026051000号 | 沪ICP备2026051000号-4 </a>
-                    <a href="privacy.html" style="color: #888;">隐私政策</a> | 
-                    <a href="terms.html" style="color: #888;">用户协议</a>
-                </p>
-                <p>统一社会信用代码：91310114MAKMUW813C</p>
-                <p>公司地址：上海市嘉定区曹安公路5616号1420室</p>
-                <p>商务合作：<a href="mailto:contact@yitonghewei.com" style="color: #888;">contact@yitonghewei.com</a> | 技术客服：<a href="mailto:support@yitonghewei.com" style="color: #888;">support@yitonghewei.com</a></p>
-                <p style="margin-top: 15px; font-weight: bold; color: #2E7D5B; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    服务边界声明：本平台的「本地离线陪伴」功能（包括日记、画板、本地对话等）永久免费且数据完全保留在您的设备中；未来即将推出的「云端深度 AI」功能，因需要调用第三方大模型算力，将采用“免费体验+增值服务”的模式，具体收费标准将在上线前明确公示。
-                </p>
-                <p style="margin-top: 10px; color: #C62828; font-weight: 500; max-width: 800px; margin-left: auto; margin-right: auto;">
-                    ⚠️ 特别提示：本平台为非盈利性心理辅助开源项目，所提供的功能仅供情绪缓解与放松参考，不构成专业医疗或心理诊断建议。如遇严重心理危机，请及时前往正规医疗机构就诊。
-                </p>
-                <p style="margin-top: 5px;">创意创建开发者：南山居士 / 尘间盲克 | 创意创建技术协助：DBJSZ | DPJSZ</p>
-            </div>
-        </div>
-    </footer>
+    <footer class="rg-footer">
+        <p>🌿 Rengui · With openness as the path, with benevolence as the heart · <a href="../../markdown.md">Open Source Pledge</a> · MIT License</p>
 
+        <div class="footer">
+            © 2026【 Rengui / Dream of Nature 】Caring for and accompanying those with physical and mental repression, mental depression, self-liberation. Cultivate the mind and nature, awaken benevolence.<br>
+            <p>Privacy Policy | User Agreement | Emergency Psychological Aid Channel</p>
+            <p>Creative Founder &amp; Developer: Nanshan Jushi / Chenjian Mangke</p>
+            <p>Creative Technical Assistant: DBJSZ</p>
+            <br>
+            <small>All layout, copy, and visual design of this project are protected by copyright.</small>
+        </div>
     </footer>
 
     <script src="../js/core/global-config.js"></script>
@@ -189,149 +183,207 @@
             const clearCanvasBtn = document.getElementById('clearCanvasBtn');
             const undoBtn = document.getElementById('undoBtn');
             const artGallery = document.getElementById('artGallery');
-            
-            const ART_KEY = RenguiConfig.getKey('art_collection');
-            
-            // 情绪色彩
+
+            const ART_KEY = (typeof RenguiConfig !== 'undefined' && RenguiConfig.getKey)
+                ? RenguiConfig.getKey('art_collection')
+                : 'rengui_art_collection';
+
+            // Fallback helpers if external scripts fail
+            const Storage = (typeof RenguiStorage !== 'undefined' && RenguiStorage.get) ? RenguiStorage : {
+                get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e) { return []; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+            };
+            const Utils = (typeof RenguiUtils !== 'undefined' && RenguiUtils.showToast) ? RenguiUtils : {
+                showToast(msg) { alert(msg); },
+                formatDateTime(ts) { try { return new Date(ts).toLocaleString(); } catch(e) { return ts; } }
+            };
+
             const colors = [
-                { name: '墨黑', hex: '#2D3E35' },
-                { name: '黛蓝', hex: '#4A6B8A' },
-                { name: '青绿', hex: '#5BAA8E' },
-                { name: '嫩绿', hex: '#7BC8A4' },
-                { name: '暖黄', hex: '#FFD93D' },
-                { name: '橙红', hex: '#FF8B5E' },
-                { name: '枫红', hex: '#FF6B6B' },
-                { name: '粉樱', hex: '#FFB6C1' },
-                { name: '淡紫', hex: '#C9B1FF' },
-                { name: '月白', hex: '#F0F4F8' },
-                { name: '暖棕', hex: '#8B6B4A' },
-                { name: '星金', hex: '#D4A853' }
+                { name: 'Ink Black', hex: '#2D3E35' },
+                { name: 'Indigo', hex: '#4A6B8A' },
+                { name: 'Teal Green', hex: '#5BAA8E' },
+                { name: 'Fresh Green', hex: '#7BC8A4' },
+                { name: 'Warm Yellow', hex: '#FFD93D' },
+                { name: 'Orange Red', hex: '#FF8B5E' },
+                { name: 'Maple Red', hex: '#FF6B6B' },
+                { name: 'Sakura Pink', hex: '#FFB6C1' },
+                { name: 'Lavender', hex: '#C9B1FF' },
+                { name: 'Moon White', hex: '#F0F4F8' },
+                { name: 'Warm Brown', hex: '#8B6B4A' },
+                { name: 'Starlight Gold', hex: '#D4A853' }
             ];
-            
+
             let currentColor = colors[2].hex;
             let isDrawing = false;
             let lastX = 0, lastY = 0;
             let undoStack = [];
-            
-            // 初始化Canvas
-            function initCanvas() {
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-                canvas.addEventListener('mousedown', startDraw);
-                canvas.addEventListener('mousemove', draw);
-                canvas.addEventListener('mouseup', endDraw);
-                canvas.addEventListener('mouseleave', endDraw);
-                canvas.addEventListener('touchstart', startDrawTouch);
-                canvas.addEventListener('touchmove', drawTouch);
-                canvas.addEventListener('touchend', endDraw);
-            }
-            
+            let brushSize = 8;
+            let isEraser = false;
+
+            // ----- Canvas sizing (content-box aware) -----
             function resizeCanvas() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                canvas.width = rect.width - 2;
-                canvas.height = 400;
+                const wrap = canvas.parentElement;
+                const style = getComputedStyle(wrap);
+                const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+                const borderX = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+                const targetWidth = Math.max(100, Math.floor(wrap.clientWidth - paddingX - borderX));
+                const targetHeight = window.innerWidth <= 768 ? 300 : 400;
+
+                if (canvas.width === targetWidth && canvas.height === targetHeight) {
+                    return; // no change
+                }
+
+                // Preserve current artwork
+                const snapshot = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
+
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-                renderGallery();
+
+                if (snapshot) {
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.drawImage(img, 0, 0);
+                    };
+                    img.src = snapshot;
+                }
             }
-            
-            // 渲染颜色按钮
+
+            // ----- Coordinate mapping (handles CSS scaling) -----
+            function getPosFromEvent(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                return {
+                    x: (e.clientX - rect.left) * scaleX,
+                    y: (e.clientY - rect.top) * scaleY
+                };
+            }
+            function getPosFromTouch(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const touch = e.touches[0];
+                return {
+                    x: (touch.clientX - rect.left) * scaleX,
+                    y: (touch.clientY - rect.top) * scaleY
+                };
+            }
+
+            // ----- Drawing handlers -----
+            function startDraw(e) {
+                isDrawing = true;
+                const pos = getPosFromEvent(e);
+                lastX = pos.x;
+                lastY = pos.y;
+                saveUndo();
+                // Draw a dot on single click
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, brushSize / 2, 0, Math.PI * 2);
+                ctx.fillStyle = currentColor;
+                ctx.fill();
+            }
+            function startDrawTouch(e) {
+                e.preventDefault();
+                isDrawing = true;
+                const pos = getPosFromTouch(e);
+                lastX = pos.x;
+                lastY = pos.y;
+                saveUndo();
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, brushSize / 2, 0, Math.PI * 2);
+                ctx.fillStyle = currentColor;
+                ctx.fill();
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                const pos = getPosFromEvent(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = brushSize;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            function drawTouch(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPosFromTouch(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = brushSize;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            function endDraw() { isDrawing = false; }
+
+            function saveUndo() {
+                if (undoStack.length > 20) undoStack.shift();
+                undoStack.push(canvas.toDataURL());
+            }
+
+            // ----- Toolbar -----
             function renderToolbar() {
                 toolbar.innerHTML = '';
+
                 colors.forEach(c => {
                     const btn = document.createElement('button');
                     btn.className = 'rg-color-btn';
                     btn.style.background = c.hex;
                     btn.title = c.name;
-                    if (c.hex === currentColor) btn.classList.add('rg-active');
+                    if (c.hex === currentColor && !isEraser) btn.classList.add('rg-active');
                     btn.addEventListener('click', () => {
                         currentColor = c.hex;
+                        isEraser = false;
                         toolbar.querySelectorAll('.rg-color-btn').forEach(b => b.classList.remove('rg-active'));
                         btn.classList.add('rg-active');
+                        const eraserBtn = toolbar.querySelector('.rg-tool-btn[data-eraser]');
+                        if (eraserBtn) eraserBtn.classList.remove('rg-active');
                     });
                     toolbar.appendChild(btn);
                 });
-                
-                // 画笔大小
+
+                // Brush size
                 const sizeSelect = document.createElement('select');
                 sizeSelect.className = 'rg-brush-size';
-                sizeSelect.innerHTML = `<option value="3">细笔</option><option value="8" selected>中笔</option><option value="16">粗笔</option>`;
+                sizeSelect.innerHTML = `
+                    <option value="3">Fine</option>
+                    <option value="8" selected>Medium</option>
+                    <option value="16">Thick</option>
+                `;
                 sizeSelect.addEventListener('change', () => {
-                    brushSize = parseInt(sizeSelect.value);
+                    brushSize = parseInt(sizeSelect.value, 10);
                 });
                 toolbar.appendChild(sizeSelect);
-                
-                // 橡皮
+
+                // Eraser
                 const eraserBtn = document.createElement('button');
                 eraserBtn.className = 'rg-tool-btn';
                 eraserBtn.textContent = '🧹';
-                eraserBtn.title = '橡皮';
+                eraserBtn.title = 'Eraser';
+                eraserBtn.setAttribute('data-eraser', '1');
                 eraserBtn.addEventListener('click', () => {
+                    isEraser = true;
                     currentColor = '#FFFFFF';
                     toolbar.querySelectorAll('.rg-color-btn').forEach(b => b.classList.remove('rg-active'));
+                    eraserBtn.classList.add('rg-active');
                 });
                 toolbar.appendChild(eraserBtn);
             }
-            
-            let brushSize = 8;
-            
-            function getPos(e) {
-                const rect = canvas.getBoundingClientRect();
-                return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-            }
-            function getPosTouch(e) {
-                const rect = canvas.getBoundingClientRect();
-                const touch = e.touches[0];
-                return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
-            }
-            
-            function startDraw(e) {
-                isDrawing = true;
-                const pos = getPos(e);
-                lastX = pos.x; lastY = pos.y;
-                saveUndo();
-            }
-            function startDrawTouch(e) {
-                e.preventDefault();
-                isDrawing = true;
-                const pos = getPosTouch(e);
-                lastX = pos.x; lastY = pos.y;
-                saveUndo();
-            }
-            function draw(e) {
-                if (!isDrawing) return;
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.strokeStyle = currentColor;
-                ctx.lineWidth = brushSize;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.stroke();
-                lastX = pos.x; lastY = pos.y;
-            }
-            function drawTouch(e) {
-                if (!isDrawing) return;
-                e.preventDefault();
-                const pos = getPosTouch(e);
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.strokeStyle = currentColor;
-                ctx.lineWidth = brushSize;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.stroke();
-                lastX = pos.x; lastY = pos.y;
-            }
-            function endDraw() { isDrawing = false; }
-            
-            function saveUndo() {
-                if (undoStack.length > 20) undoStack.shift();
-                undoStack.push(canvas.toDataURL());
-            }
-            
+
+            // ----- Undo / Clear -----
             undoBtn.addEventListener('click', () => {
                 if (undoStack.length > 0) {
                     const imgData = undoStack.pop();
@@ -343,45 +395,44 @@
                     img.src = imgData;
                 }
             });
-            
+
             clearCanvasBtn.addEventListener('click', () => {
                 saveUndo();
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
             });
-            
-            // 保存画作
+
+            // ----- Save artwork -----
             saveArtBtn.addEventListener('click', () => {
                 const dataUrl = canvas.toDataURL('image/png');
-                const arts = RenguiStorage.get(ART_KEY) || [];
-                // 检查大小限制
+                const arts = Storage.get(ART_KEY) || [];
                 if (dataUrl.length > 2 * 1024 * 1024) {
-                    RenguiUtils.showToast('画作太大，请清空后重画');
+                    Utils.showToast('Artwork too large, please clear and redraw');
                     return;
                 }
                 arts.push({
                     dataUrl: dataUrl,
                     timestamp: new Date().toISOString()
                 });
-                RenguiStorage.set(ART_KEY, arts);
+                Storage.set(ART_KEY, arts);
                 renderGallery();
-                RenguiUtils.showToast('画作已保存 🎨');
+                Utils.showToast('Artwork saved 🎨');
             });
-            
-            // 渲染画廊
+
+            // ----- Gallery -----
             function renderGallery() {
-                const arts = RenguiStorage.get(ART_KEY) || [];
+                const arts = Storage.get(ART_KEY) || [];
                 if (arts.length === 0) {
-                    artGallery.innerHTML = '<p style="text-align:center;color:var(--rg-text-soft);grid-column:1/-1;">还没有画作，开始创作吧～</p>';
+                    artGallery.innerHTML = '<p style="text-align:center;color:var(--rg-text-soft);grid-column:1/-1;">No artworks yet, start creating～</p>';
                     return;
                 }
                 arts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
                 let html = '';
                 arts.slice(0, 12).forEach(art => {
-                    const dateStr = RenguiUtils.formatDateTime(art.timestamp);
+                    const dateStr = Utils.formatDateTime(art.timestamp);
                     html += `<div class="rg-art-item">
-                        <button class="rg-art-delete" data-timestamp="${art.timestamp}">🗑️</button>
-                        <img src="${art.dataUrl}" alt="画作" loading="lazy">
+                        <button class="rg-art-delete" data-timestamp="${art.timestamp}" title="Delete">🗑️</button>
+                        <img src="${art.dataUrl}" alt="Artwork" loading="lazy">
                         <div class="rg-art-date">${dateStr}</div>
                     </div>`;
                 });
@@ -393,21 +444,45 @@
                     });
                 });
             }
-            
+
             function deleteArt(timestamp) {
-                let arts = RenguiStorage.get(ART_KEY) || [];
+                let arts = Storage.get(ART_KEY) || [];
                 arts = arts.filter(a => a.timestamp !== timestamp);
-                RenguiStorage.set(ART_KEY, arts);
+                Storage.set(ART_KEY, arts);
                 renderGallery();
-                RenguiUtils.showToast('已删除');
+                Utils.showToast('Deleted');
             }
-            
+
+            // ----- Init -----
             renderToolbar();
-            initCanvas();
+
+            // Set initial size before wiring events
+            resizeCanvas();
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('mouseleave', endDraw);
+            canvas.addEventListener('touchstart', startDrawTouch, { passive: false });
+            canvas.addEventListener('touchmove', drawTouch, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+            canvas.addEventListener('touchcancel', endDraw);
+
+            // Handle resize with debounce
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    resizeCanvas();
+                }, 150);
+            });
+
             renderGallery();
         });
     </script>
 </body>
 </html>
+
+
 
 
