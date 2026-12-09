@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <defs>
+        <!-- 主叶片渐变 -->
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#7BC8A4;stop-opacity:1"/>
+            <stop offset="35%" style="stop-color:#5BAA8E;stop-opacity:1"/>
+            <stop offset="70%" style="stop-color:#4A9278;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#A8D8B9;stop-opacity:1"/>
+        </linearGradient>
+        
+        <!-- 内部叶脉渐变 -->
+        <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#A8D8B9;stop-opacity:0.9"/>
+            <stop offset="50%" style="stop-color:#7BC8A4;stop-opacity:0.7"/>
+            <stop offset="100%" style="stop-color:#5BAA8E;stop-opacity:0.9"/>
+        </linearGradient>
+        
+        <!-- 中心圆渐变 -->
+        <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1"/>
+            <stop offset="60%" style="stop-color:#F0FFF8;stop-opacity:0.95"/>
+            <stop offset="100%" style="stop-color:#E0F5EA;stop-opacity:0.9"/>
+        </radialGradient>
+        
+        <!-- 光晕渐变 -->
+        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#7BC8A4;stop-opacity:0.25"/>
+            <stop offset="100%" style="stop-color:#7BC8A4;stop-opacity:0"/>
+        </radialGradient>
+        
+        <!-- 阴影滤镜 -->
+        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#3D7A64" flood-opacity="0.25"/>
+        </filter>
+    </defs>
+    
+    <!-- 背景光晕 -->
+    <circle cx="100" cy="100" r="95" fill="url(#glowGrad)"/>
+    
+    <!-- 外圈装饰环 -->
+    <circle cx="100" cy="100" r="90" fill="none" stroke="#7BC8A4" stroke-width="2.5" opacity="0.35"/>
+    <circle cx="100" cy="100" r="85" fill="none" stroke="#5BAA8E" stroke-width="1" opacity="0.2" stroke-dasharray="4 6"/>
+    
+    <!-- 主叶片（水滴形） -->
+    <g filter="url(#softShadow)">
+        <path d="M100 22
+                 C 62 48, 38 80, 38 118
+                 C 38 150, 62 174, 100 174
+                 C 138 174, 162 150, 162 118
+                 C 162 80, 138 48, 100 22 Z" 
+              fill="url(#leafGrad)"/>
+    </g>
+    
+    <!-- 内部叶脉区域 -->
+    <path d="M100 58
+             C 78 72, 62 94, 62 118
+             C 62 140, 78 158, 100 158
+             C 122 158, 138 140, 138 118
+             C 138 94, 122 72, 100 58 Z" 
+          fill="url(#innerGrad)" opacity="0.6"/>
+    
+    <!-- 叶脉线条（中式风格） -->
+    <!-- 中央主脉 -->
+    <line x1="100" y1="42" x2="100" y2="156" stroke="#3D7A64" stroke-width="1.8" opacity="0.5"/>
+    <!-- 左侧叶脉 -->
+    <path d="M100 70 C 85 72, 75 80, 68 92" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 88 C 87 92, 78 100, 72 112" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 106 C 88 110, 80 118, 75 130" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 124 C 90 128, 83 136, 79 146" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <!-- 右侧叶脉 -->
+    <path d="M100 70 C 115 72, 125 80, 132 92" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 88 C 113 92, 122 100, 128 112" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 106 C 112 110, 120 118, 125 130" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M100 124 C 110 128, 117 136, 121 146" stroke="#3D7A64" stroke-width="1" opacity="0.35" fill="none"/>
+    
+    <!-- 中心圆（仁字载体） -->
+    <circle cx="100" cy="118" r="22" fill="url(#centerGrad)" stroke="#7BC8A4" stroke-width="1.5" opacity="0.9"/>
+    
+    <!-- 小装饰点（星点） -->
+    <circle cx="75" cy="55" r="2.5" fill="#FFD778" opacity="0.7"/>
+    <circle cx="128" cy="48" r="2" fill="#FFD778" opacity="0.6"/>
+    <circle cx="140" cy="72" r="1.8" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="62" cy="80" r="1.8" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="130" cy="150" r="2.2" fill="#FFD778" opacity="0.5"/>
+    <circle cx="70" cy="148" r="1.5" fill="#FFFFFF" opacity="0.4"/>
+    
+    <!-- 仁字 -->
+    <text x="100" y="126" 
+          text-anchor="middle" 
+          font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" 
+          font-size="24" 
+          font-weight="bold" 
+          fill="#3D7A64" 
+          letter-spacing="0">
+        仁
+    </text>
+    
+    <!-- 底部小字（可选：项目英文名） -->
+    <text x="100" y="186" 
+          text-anchor="middle" 
+          font-family="'Inter','PingFang SC',sans-serif" 
+          font-size="9" 
+          font-weight="400" 
+          fill="#6B7F73" 
+          opacity="0.6" 
+          letter-spacing="3">
+        RENGUI
+    </text>
+</svg>
+
+
+
